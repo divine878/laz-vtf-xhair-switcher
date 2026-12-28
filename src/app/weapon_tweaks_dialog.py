@@ -4,7 +4,7 @@ from PyQt6.QtCore import *
 
 from weapon_tweaks import EXPLOSION_KEYS, get_explosion_defaults, \
   get_current_explosion_values, apply_explosion_effects, \
-  get_muzzleflash_state, set_muzzleflash_enabled
+  get_muzzleflash_state, set_muzzleflash_enabled, snapshot_weapon_files
 
 EXPLOSION_LABELS = {
   "ExplosionEffect": "Explosion Effect",
@@ -105,12 +105,19 @@ class WeaponTweaksDialog(QDialog):
 
   def on_save_clicked(self):
     values = {key: edit.text().strip() for key, edit in self.explosion_inputs.items()}
+    before = snapshot_weapon_files(self.scripts_dir)
     explosion_files = apply_explosion_effects(self.scripts_dir, values)
 
     muzzle_enabled = self.muzzle_button.isChecked()
     muzzle_files = set_muzzleflash_enabled(self.scripts_dir, muzzle_enabled)
 
+    # Keep only the files that actually changed, so undo/redo can put them back
+    after = snapshot_weapon_files(self.scripts_dir)
+    changed = [f for f in after if before.get(f) != after[f]]
+
     self.result_summary = {
+      "undo_before": {f: before[f] for f in changed if f in before},
+      "undo_after": {f: after[f] for f in changed},
       "explosion_files": explosion_files,
       "explosion_values": {k: v for k, v in values.items() if v},
       "muzzle_enabled": muzzle_enabled,

@@ -27,6 +27,7 @@ from app.table import Table
 from app.top_bar import TopBar
 from app.repair_dialog import RepairDialog
 from app.weapon_tweaks_dialog import WeaponTweaksDialog
+from weapon_tweaks import restore_weapon_files
 
 
 
@@ -50,6 +51,17 @@ class CrosshairHistory:
       "weapons_list": weapons_list,
       "previous_list": previous_list,
       "current_list": current_list,
+      "log": log
+    })
+
+    self.redo_stack = []
+
+  def add_file_item(self, before, after, log="Last action"):
+    """ History entry for changes made straight to script files (Weapon Tweaks) """
+    self.undo_stack.append({
+      "type": "files",
+      "before": before,
+      "after": after,
       "log": log
     })
 
@@ -306,6 +318,17 @@ class CrosshairApp(QApplication):
       state = "Enabled" if result["muzzle_enabled"] else "Disabled"
       self.add_log("{} muzzle flash for {}".format(state, ITALIC_TAG).format(", ".join(result["muzzle_files"])))
 
+    if result["undo_before"]:
+      parts = []
+
+      if result["explosion_files"]:
+        parts.append("explosion effects")
+
+      if result["muzzle_files"]:
+        parts.append("muzzle flash {}".format("on" if result["muzzle_enabled"] else "off"))
+
+      self.options.history.add_file_item(result["undo_before"], result["undo_after"], "Weapon Tweaks ({})".format(", ".join(parts)))
+
     self.parse_cfgs()
     self.populate_table()
 
@@ -417,6 +440,15 @@ class CrosshairApp(QApplication):
     item = self.options.history.undo() if undo else self.options.history.redo()
 
     if not item:
+      return
+
+    if item.get("type") == "files":
+      scripts_dir = os.path.join(self.options.cfg_path, "scripts")
+      restore_weapon_files(scripts_dir, item["before" if undo else "after"])
+
+      self.add_log("{} `<span style=\"font-style: italic\">{}</span>`".format("Undid" if undo else "Redid", item["log"]))
+      self.parse_cfgs()
+      self.populate_table()
       return
 
     weapons_list = item["weapons_list"]

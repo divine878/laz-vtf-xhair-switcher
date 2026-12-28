@@ -223,3 +223,30 @@ def set_muzzleflash_enabled(scripts_dir, enabled):
       changed_files.append(filename)
 
   return changed_files
+
+
+def snapshot_weapon_files(scripts_dir):
+  """ Raw bytes of every tf_weapon_*.txt in scripts_dir, keyed by filename (used for undo/redo) """
+  snapshot = {}
+
+  if not os.path.isdir(scripts_dir):
+    return snapshot
+
+  for filename in os.listdir(scripts_dir):
+    path = os.path.join(scripts_dir, filename)
+
+    if RE_WEAPON_FILE.match(filename) and os.path.isfile(path):
+      with open(path, "rb") as f:
+        snapshot[filename] = f.read()
+
+  return snapshot
+
+
+def restore_weapon_files(scripts_dir, files):
+  """ Write back a {filename: bytes} mapping exactly as it was captured """
+  for filename, data in files.items():
+    if not RE_WEAPON_FILE.match(filename):
+      continue
+
+    with open(os.path.join(scripts_dir, filename), "wb") as f:
+      f.write(data)
