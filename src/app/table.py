@@ -26,6 +26,14 @@ class Table(QTableWidget):
   def populate(self, cfgs, display_type):
     """ Populate contents of the main table using the parsed configs """
     if len(cfgs) > 0:
+      header = self.horizontalHeader()
+
+      # Remember whatever sort the user currently has applied (if any) so it
+      # can be restored after the rows are rebuilt below
+      had_sort = self.isSortingEnabled()
+      sort_section = header.sortIndicatorSection()
+      sort_order = header.sortIndicatorOrder()
+
       self.setRowCount(len(cfgs))
       self.setSortingEnabled(False)
 
@@ -37,5 +45,9 @@ class Table(QTableWidget):
         self.setItem(i, 1, QTableWidgetItem(get_xhair_from_cfg(cfg)))
         i += 1
 
-      self.horizontalHeader().setSortIndicator(-1, Qt.SortOrder.AscendingOrder);
+      if had_sort and sort_section >= 0:
+        header.setSortIndicator(sort_section, sort_order)
+      else:
+        header.setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
+
       self.setSortingEnabled(True)

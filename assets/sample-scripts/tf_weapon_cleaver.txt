@@ -27,9 +27,9 @@
 	"bucket_position"		"0"
 
 	// Model & Animation
-	"viewmodel"			"models/weapons/c_models/c_sd_cleaver/c_sd_cleaver.mdl"
-	"playermodel"			"models/weapons/c_models/c_sd_cleaver/c_sd_cleaver.mdl"
-	"anim_prefix"			"ed"
+	"viewmodel"			"models/workshop_partner/weapons/c_models/c_sd_cleaver/v_sd_cleaver.mdl"
+	"playermodel"		"models/workshop_partner/weapons/c_models/c_sd_cleaver/c_sd_cleaver.mdl"
+	"anim_prefix"		"ed"
 
 	// Sounds for the weapon. There is a max of 16 sounds per category (i.e. max 16 "single_shot" sounds)
 	SoundData
@@ -71,13 +71,12 @@
 
 		"crosshair"
 		{
-				"file"	"vgui/replay/thumbnails/dot"
-				"x"		"0"
-				"y"		"0"
-				"width"		"64"
-				"height"	"64"
+				"file"		"sprites/crosshairs"
+				"x"		"32"
+				"y"		"32"
+				"width"		"32"
+				"height"	"32"
 		}
-
 
 		"autoaim"
 		{

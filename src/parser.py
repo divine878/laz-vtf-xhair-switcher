@@ -82,7 +82,8 @@ class CfgParser:
 
         # Insert data into map
         elif data_match:
-            data_map[data_match.group(1).strip("\"")] = data_match.group(2).strip("\"")
+            value = data_match.group(2) if data_match.group(2) is not None else data_match.group(3)
+            data_map[data_match.group(1).strip("\"")] = value
 
         it += 1
 

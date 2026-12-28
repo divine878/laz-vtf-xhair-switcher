@@ -60,16 +60,6 @@ weapon_associations = {
 			"Crit-a-Cola"
 		]
 	},
-	"tf_weapon_jar_milk": {
-    "code": "tf_weapon_jar_milk",
-		"class": "Scout",
-		"slot": 2,
-		"display": "Mad Milk",
-		"all": [
-			"Mad Milk",
-			"Mutated Milk"
-		]
-	},
 	"tf_weapon_handgun_scout_secondary": {
     "code": "tf_weapon_handgun_scout_secondary",
 		"class": "Scout",
@@ -296,15 +286,6 @@ weapon_associations = {
 		"display": "Thermal Thruster",
 		"all": [
 			"Thermal Thruster"
-		]
-	},
-	"tf_weapon_jar_gas": {
-    "code": "tf_weapon_jar_gas",
-		"class": "Pyro",
-		"slot": 2,
-		"display": "Gas Passer",
-		"all": [
-			"Gas Passer"
 		]
 	},
 	"tf_weapon_fireaxe": {
@@ -730,16 +711,6 @@ weapon_associations = {
 			"The Cleaner's Carbine"
 		]
 	},
-	"tf_weapon_jar": {
-    "code": "tf_weapon_jar",
-		"class": "Sniper",
-		"slot": 2,
-		"display": "Jarate",
-		"all": [
-			"Jarate",
-			"The Self-Aware Beauty Mark"
-		]
-	},
 	"tf_weapon_club": {
     "code": "tf_weapon_club",
 		"class": "Sniper",
@@ -763,6 +734,8 @@ weapon_associations = {
 			"Prinny Machete"
 		]
 	},
+    
+    #SPY
 	"tf_weapon_revolver": {
     "code": "tf_weapon_revolver",
 		"class": "Spy",
@@ -814,6 +787,51 @@ weapon_associations = {
 			"The Black Rose",
 			"Gold Frying Pan",
 			"Prinny Machete"
+		]
+	},
+    
+    #MISC
+	"tf_weapon_jar": {
+    "code": "tf_weapon_jar",
+		"class": "Misc",
+		"slot": 2,
+		"display": "Alternative Secondaries",
+		"all": [
+			"Jarate",
+            "The Self-Aware Beauty Mark",
+            "Gas Passer",
+            "Mad Milk",
+            "Mutated Milk",
+            "The Flying Guillotine"
+		]
+	},
+	"tf_weapon_grapplinghook": {
+    "code": "tf_weapon_grapplinghook",
+		"class": "Misc",
+		"slot": 4,
+		"display": "Grappling Hook",
+		"all": [
+			"Grappling Hook"
+		]
+	},
+	"tf_weapon_spellbook": {
+    "code": "tf_weapon_spellbook",
+		"class": "Misc",
+		"slot": 4,
+		"display": "Spellbooks",
+		"all": [
+			"Fancy Spellbook",
+            "Fireproof Secrey Diary",
+            "Spellbook Magazine"
+		]
+	},
+	"tf_weapon_passtime_gun": {
+    "code": "tf_weapon_passtime_gun",
+		"class": "Misc",
+		"slot": 4,
+		"display": "Passtime Ball",
+		"all": [
+			"The JACK"
 		]
 	}
 }

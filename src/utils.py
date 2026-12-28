@@ -9,6 +9,8 @@ from constants.constants import FOLDER_PATH, DATA_DIR
 from constants.regex import RE_WEAPON
 from constants.associations import weapon_associations, reverse_associations
 
+from vtf2img import Parser
+
 # generate a (probably) unique hash to append to the
 # backup folders' names to give each folder a unique name
 def gen_hash():
@@ -61,8 +63,27 @@ def get_xhairs(path):
 def get_xhair_from_cfg(cfg):
   return cfg["WeaponData"]["TextureData"]["\"crosshair\""]["file"].split('/')[-1]
 
-def change_xhair_in_cfg(cfg, xhair):
-  cfg["WeaponData"]["TextureData"]["\"crosshair\""]["file"] = "vgui/replay/thumbnails/{}".format(xhair)
+def get_vtf_dimensions(path):
+  """ Return (width, height) of a VTF file by reading just its header, or None if it can't be read """
+  try:
+    header = Parser(path).header
+    return (header.width, header.height)
+  except Exception:
+    return None
+
+def change_xhair_in_cfg(cfg, xhair, xhair_path=None):
+  crosshair = cfg["WeaponData"]["TextureData"]["\"crosshair\""]
+  crosshair["file"] = "vgui/replay/thumbnails/{}".format(xhair)
+
+  if xhair_path:
+    dimensions = get_vtf_dimensions(xhair_path)
+
+    if dimensions:
+      width, height = dimensions
+      crosshair["x"] = "0"
+      crosshair["y"] = "0"
+      crosshair["width"] = str(width)
+      crosshair["height"] = str(height)
 
 def write_cfg(lines, cfg_path, xhair):
   xhair_path = os.path.join(cfg_path, "scripts", "{}.txt".format(xhair))

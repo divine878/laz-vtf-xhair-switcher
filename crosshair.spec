@@ -1,7 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 block_cipher = None
 
-
 a = Analysis(
     ['crosshair.py'],
     pathex=['src'],
@@ -10,7 +9,7 @@ a = Analysis(
         ('./assets', 'assets'),
         ('app.ico', '.')
     ],
-    hiddenimports=[],
+    hiddenimports=['pkgutil'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -20,7 +19,12 @@ a = Analysis(
     cipher=block_cipher,
     noarchive=False,
 )
-pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+
+pyz = PYZ(
+    a.pure,
+    a.zipped_data,
+    cipher=block_cipher
+)
 
 exe = EXE(
     pyz,

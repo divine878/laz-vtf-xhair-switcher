@@ -38,7 +38,6 @@ BLUE_TAG = "<span style=\"color: #0088dd\">{}</span>"
 REQUIRED_CFG = {
   'WeaponData',
   'WeaponData.printname',
-  'WeaponData.BuiltRightHanded',
   'WeaponData.weight',
   'WeaponData.WeaponType',
   'WeaponData.bucket',

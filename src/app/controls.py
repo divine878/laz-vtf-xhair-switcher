@@ -119,7 +119,7 @@ class Controls(QGridLayout):
     display_name = ''
     display_slot = ''
     display_all = []
-    weapon_slots = ["Primary", "Secondary", "Melee"]
+    weapon_slots = ["Primary", "Secondary", "Melee", "Misc"]
     multiple_string = '&lt;Multiple&gt;'
 
     for weapon in weapons:

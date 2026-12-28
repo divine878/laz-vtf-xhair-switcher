@@ -26,6 +26,7 @@ from app.logs import Logs
 from app.table import Table
 from app.top_bar import TopBar
 from app.repair_dialog import RepairDialog
+from app.weapon_tweaks_dialog import WeaponTweaksDialog
 
 
 
@@ -82,6 +83,7 @@ class CrosshairApp(QApplication):
   LogSignal = pyqtSignal(str)
   PathChangeSignal = pyqtSignal()
   RepairScriptsSignal = pyqtSignal()
+  WeaponTweaksSignal = pyqtSignal()
 
   def __init__(self):
     super().__init__([])
@@ -120,6 +122,7 @@ class CrosshairApp(QApplication):
     self.LogSignal.connect(self.add_log)
     self.PathChangeSignal.connect(self.on_path_change)
     self.RepairScriptsSignal.connect(self.repair_scripts)
+    self.WeaponTweaksSignal.connect(self.open_weapon_tweaks)
 
     self.exec()
     self.write_options()
@@ -161,7 +164,9 @@ class CrosshairApp(QApplication):
   def modify_weapon(self, weapon, xhair):
     """ Change the crosshair associated with a weapon in the relevant parsed config, then write to file """
     cfg = self.parser.cfgs[weapon]
-    change_xhair_in_cfg(cfg, xhair)
+    xhair_entry = next((x for x in self.xhairs if x["name"] == xhair), None)
+    xhair_path = xhair_entry["path"] if xhair_entry else None
+    change_xhair_in_cfg(cfg, xhair, xhair_path)
     lines = self.parser.reconstruct_cfg(cfg)
     write_cfg(lines, self.options.cfg_path, weapon)
     self.parser.cfgs[weapon] = cfg
@@ -280,6 +285,27 @@ class CrosshairApp(QApplication):
       shutil.copyfile(sample_path, scripts_path)
 
     self.add_log("Repaired scripts for {}".format(ITALIC_TAG).format(", ".join(weapons)))
+    self.parse_cfgs()
+    self.populate_table()
+
+
+  def open_weapon_tweaks(self):
+    sample_dir = resource_path(ASSET_SAMPLE_SCRIPTS)
+    scripts_dir = os.path.join(self.options.cfg_path, "scripts")
+
+    result = WeaponTweaksDialog.show_dialog(self.wid, sample_dir, scripts_dir)
+
+    if not result:
+      return
+
+    if result["explosion_files"]:
+      values_str = ", ".join("{}={}".format(k, v) for k, v in result["explosion_values"].items())
+      self.add_log("Updated explosion effects ({}) for {}".format(values_str, ITALIC_TAG).format(", ".join(result["explosion_files"])))
+
+    if result["muzzle_files"]:
+      state = "Enabled" if result["muzzle_enabled"] else "Disabled"
+      self.add_log("{} muzzle flash for {}".format(state, ITALIC_TAG).format(", ".join(result["muzzle_files"])))
+
     self.parse_cfgs()
     self.populate_table()
 

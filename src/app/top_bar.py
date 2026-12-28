@@ -15,11 +15,14 @@ class TopBar(QHBoxLayout):
     self.path_label.setStyleSheet("QLabel { font-weight: bold; }")
     self.path = QLabel(cfg_path)
     self.path_change = QPushButton('Change')
+    self.weapon_tweaks = QPushButton('Weapon Tweaks')
 
     self.path_change.clicked.connect(lambda : get_app().PathChangeSignal.emit())
+    self.weapon_tweaks.clicked.connect(lambda : get_app().WeaponTweaksSignal.emit())
 
     self.addWidget(self.path_label, 0, Qt.AlignmentFlag.AlignLeft)
     self.addWidget(self.path, 0, Qt.AlignmentFlag.AlignLeft)
     self.addWidget(self.path_change, 0, Qt.AlignmentFlag.AlignLeft)
+    self.addWidget(self.weapon_tweaks, 0, Qt.AlignmentFlag.AlignLeft)
     self.addLayout(self.button_bar, Qt.AlignmentFlag.AlignRight)
 

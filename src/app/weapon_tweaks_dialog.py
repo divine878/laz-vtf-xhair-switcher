@@ -1,0 +1,120 @@
+from PyQt6.QtWidgets import *
+from PyQt6.QtGui import *
+from PyQt6.QtCore import *
+
+from weapon_tweaks import EXPLOSION_KEYS, get_explosion_defaults, \
+  get_current_explosion_values, apply_explosion_effects, \
+  get_muzzleflash_state, set_muzzleflash_enabled
+
+EXPLOSION_LABELS = {
+  "ExplosionEffect": "Explosion Effect",
+  "ExplosionPlayerEffect": "Explosion Player Effect",
+  "ExplosionWaterEffect": "Explosion Water Effect",
+}
+
+
+class WeaponTweaksDialog(QDialog):
+  @staticmethod
+  def show_dialog(parent, sample_dir, scripts_dir):
+    instance = WeaponTweaksDialog(parent, sample_dir, scripts_dir)
+    value = instance.exec()
+
+    if value == QDialog.DialogCode.Accepted:
+      return instance.result_summary
+
+    return None
+
+  def __init__(self, parent, sample_dir, scripts_dir):
+    super().__init__(parent)
+
+    self.sample_dir = sample_dir
+    self.scripts_dir = scripts_dir
+    self.result_summary = None
+
+    self.setWindowTitle("Weapon Tweaks")
+    self.setFixedSize(360, 380)
+
+    main_layout = QVBoxLayout()
+
+    # --- Section 1: Explosion effects ---
+    explosion_group = QGroupBox("Explosion Effects")
+    explosion_group.setToolTip(
+      "Applies to: Cannon, Grenade Launcher, Stickybomb Launcher,\n"
+      "Rocket Launcher, Airstrike, Direct Hit"
+    )
+    explosion_layout = QVBoxLayout()
+
+    current_values = get_current_explosion_values(scripts_dir)
+
+    self.explosion_inputs = {}
+
+    for key in EXPLOSION_KEYS:
+      explosion_layout.addWidget(QLabel(EXPLOSION_LABELS[key]))
+
+      edit = QLineEdit()
+      edit.setText(current_values.get(key, ""))
+      edit.setPlaceholderText("Leave blank to leave unchanged")
+
+      self.explosion_inputs[key] = edit
+      explosion_layout.addWidget(edit)
+
+    self.reset_button = QPushButton("Reset to default (sample script)")
+    self.reset_button.clicked.connect(self.on_reset_clicked)
+    explosion_layout.addWidget(self.reset_button)
+
+    explosion_group.setLayout(explosion_layout)
+    main_layout.addWidget(explosion_group)
+
+    # --- Section 2: Muzzle flash toggle ---
+    muzzle_group = QGroupBox("Muzzle Flash")
+    muzzle_group.setToolTip("Applies to every weapon script")
+    muzzle_layout = QVBoxLayout()
+
+    self.muzzle_button = QPushButton()
+    self.muzzle_button.setCheckable(True)
+    self.muzzle_button.setChecked(get_muzzleflash_state(scripts_dir))
+    self.muzzle_button.clicked.connect(self.update_muzzle_button_text)
+    self.update_muzzle_button_text()
+
+    muzzle_layout.addWidget(self.muzzle_button)
+    muzzle_group.setLayout(muzzle_layout)
+    main_layout.addWidget(muzzle_group)
+
+    main_layout.addStretch(1)
+
+    # --- Save/Cancel ---
+    self.button_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+    self.save_button = QPushButton("Save")
+    self.button_box.addButton(self.save_button, QDialogButtonBox.ButtonRole.AcceptRole)
+    self.save_button.clicked.connect(self.on_save_clicked)
+    self.button_box.button(QDialogButtonBox.StandardButton.Cancel).clicked.connect(self.reject)
+
+    main_layout.addWidget(self.button_box)
+
+    self.setLayout(main_layout)
+
+  def update_muzzle_button_text(self):
+    self.muzzle_button.setText("Muzzle Flash: {}".format("ON" if self.muzzle_button.isChecked() else "OFF"))
+
+  def on_reset_clicked(self):
+    defaults = get_explosion_defaults(self.sample_dir)
+
+    for key, edit in self.explosion_inputs.items():
+      if key in defaults:
+        edit.setText(defaults[key])
+
+  def on_save_clicked(self):
+    values = {key: edit.text().strip() for key, edit in self.explosion_inputs.items()}
+    explosion_files = apply_explosion_effects(self.scripts_dir, values)
+
+    muzzle_enabled = self.muzzle_button.isChecked()
+    muzzle_files = set_muzzleflash_enabled(self.scripts_dir, muzzle_enabled)
+
+    self.result_summary = {
+      "explosion_files": explosion_files,
+      "explosion_values": {k: v for k, v in values.items() if v},
+      "muzzle_enabled": muzzle_enabled,
+      "muzzle_files": muzzle_files,
+    }
+
+    self.done(QDialog.DialogCode.Accepted)
