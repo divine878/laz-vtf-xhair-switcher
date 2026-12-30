@@ -32,16 +32,17 @@ class RepairDialog(QDialog):
     if len(broken) > 0 or len(missing) > 0:
       self.setFixedSize(400, 480)
       self.button_box.setStandardButtons(QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.Ok)
+      self.button_box.button(QDialogButtonBox.StandardButton.Ok).setText("Repair")
 
       self.main_layout.addWidget(self.build_section(
         "Broken Scripts ({})".format(len(broken)),
         "Replaces the whole script and resets its crosshair",
-        "No broken scripts found", "Add All", broken, self.broken_chkboxes
+        "No broken scripts found", broken, self.broken_chkboxes
       ))
       self.main_layout.addWidget(self.build_section(
         "Missing Scripts ({})".format(len(missing)),
         "Adds the default script, so the weapon shows up in the list",
-        "No missing scripts found", "Add All", missing, self.missing_chkboxes
+        "No missing scripts found", missing, self.missing_chkboxes
       ))
     else:
       self.setFixedSize(260, 100)
@@ -51,8 +52,8 @@ class RepairDialog(QDialog):
     self.main_layout.addWidget(self.button_box)
     self.setLayout(self.main_layout)
 
-  def build_section(self, title, description, empty_text, all_text, weapons, chkboxes):
-    """ Build a titled list of weapons with a button that picks all of them """
+  def build_section(self, title, description, empty_text, weapons, chkboxes):
+    """ Build a titled list of weapons with a button that ticks all of them """
     group_box = QGroupBox(title)
     layout = QVBoxLayout()
 
@@ -78,16 +79,16 @@ class RepairDialog(QDialog):
     scroll_area.setWidgetResizable(True)
     scroll_area.setWidget(scroll_content)
 
-    all_button = QPushButton(all_text)
-    all_button.setAutoDefault(False)
-    all_button.clicked.connect(lambda: self.accept_all(chkboxes))
+    select_button = QPushButton("Select All")
+    select_button.setAutoDefault(False)
+    select_button.clicked.connect(lambda: self.select_all(chkboxes))
 
     description_label = QLabel(description)
     description_label.setWordWrap(True)
 
     layout.addWidget(description_label)
     layout.addWidget(scroll_area)
-    layout.addWidget(all_button, 0, Qt.AlignmentFlag.AlignRight)
+    layout.addWidget(select_button, 0, Qt.AlignmentFlag.AlignRight)
     group_box.setLayout(layout)
 
     return group_box
@@ -98,11 +99,9 @@ class RepairDialog(QDialog):
 
     return "{}: {}".format(data["class"], data["display"]) if data else weapon
 
-  def accept_all(self, chkboxes):
+  def select_all(self, chkboxes):
     for chkbox in chkboxes:
       chkbox.setChecked(True)
-
-    self.accept()
 
   def get_checked(self, chkboxes):
     return [x.property("weapon") for x in chkboxes if x.isChecked()]
