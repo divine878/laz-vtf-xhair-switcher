@@ -13,6 +13,9 @@ LOGS_PATH = "xhs_logs.txt"
 XHAIR_PREVIEW_PATH = "{}/preview/"  # Format with materials directory
 XHAIR_PREVIEW_BG = '#aaa'
 
+# Newest VTF version that TF2 can load
+MAX_VTF_VERSION = (7, 4)
+
 ASSET_ICON_APP = "assets/app.png"
 ASSET_ICON_UNDO = "assets/undo.png"
 ASSET_ICON_REDO = "assets/redo.png"

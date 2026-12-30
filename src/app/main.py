@@ -18,7 +18,7 @@ from utils import get_association
 
 from utils import change_xhair_in_cfg, prepare_entries, gen_hash, \
   get_xhair_from_cfg, get_xhairs, write_cfg, format_path_by_os, \
-  resource_path, initialize_local_storage
+  resource_path, initialize_local_storage, get_unsupported_xhairs
 from parser import CfgParser
 
 from app.controls import Controls
@@ -150,6 +150,11 @@ class CrosshairApp(QApplication):
 
     if failed_previews:
       self.add_log("Couldn't create a preview for {}".format(ITALIC_TAG).format(", ".join(failed_previews)))
+
+    unsupported = get_unsupported_xhairs(self.xhairs)
+
+    if unsupported:
+      self.add_log("TF2 doesn't support VTF version 7.5. Save these as 7.4 or lower: {}".format(ITALIC_TAG).format(", ".join(unsupported)))
 
     self.controls.selector.combo.clear()
     self.controls.selector.combo.addItems([x["name"] for x in self.xhairs])

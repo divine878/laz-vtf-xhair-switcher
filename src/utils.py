@@ -1,11 +1,12 @@
 from audioop import reverse
 import os
 import re
+import struct
 import sys
 
 from PyQt6.QtWidgets import QApplication
 
-from constants.constants import FOLDER_PATH, DATA_DIR
+from constants.constants import FOLDER_PATH, DATA_DIR, MAX_VTF_VERSION
 from constants.regex import RE_WEAPON
 from constants.associations import weapon_associations, reverse_associations
 
@@ -71,6 +72,22 @@ def get_vtf_dimensions(path):
     return (header.width, header.height)
   except Exception:
     return None
+
+def get_vtf_version(path):
+  """ Return (major, minor) of a VTF file by reading just its first few bytes, or None if it can't be read """
+  try:
+    with open(path, "rb") as f:
+      signature, major, minor = struct.unpack("<4sII", f.read(12))
+  except (OSError, struct.error):
+    return None
+
+  return (major, minor) if signature == b"VTF\0" else None
+
+def get_unsupported_xhairs(xhairs):
+  """ Names of the crosshairs saved in a VTF version that's too new for TF2 """
+  versions = [(x["name"], get_vtf_version(x["path"])) for x in xhairs]
+
+  return [name for name, version in versions if version and version > MAX_VTF_VERSION]
 
 def change_xhair_in_cfg(cfg, xhair, xhair_path=None):
   crosshair = cfg["WeaponData"]["TextureData"]["\"crosshair\""]
