@@ -8,7 +8,7 @@ weapon_associations = {
 		"display": "Scatterguns",
 		"all": [
 			"Scattergun",
-			"The Force-A-Nature",
+			"The Force-a-Nature",
 			"The Back Scatter"
 		]
 	},
@@ -91,7 +91,7 @@ weapon_associations = {
 			"The Bat Outta Hell",
 			"Memory Maker",
 			"The Ham Shank",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
 			"The Prinny Machete"
@@ -218,7 +218,7 @@ weapon_associations = {
 			"The Bat Outta Hell",
 			"Memory Maker",
 			"The Ham Shank",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
 			"The Prinny Machete"
@@ -312,7 +312,7 @@ weapon_associations = {
 			"The Bat Outta Hell",
 			"Memory Maker",
 			"The Ham Shank",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
 			"The Prinny Machete"
@@ -386,7 +386,7 @@ weapon_associations = {
 			"The Bat Outta Hell",
 			"Memory Maker",
 			"The Ham Shank",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
 			"The Prinny Machete"
@@ -412,7 +412,7 @@ weapon_associations = {
 		"slot": 3,
 		"display": "Ullapool Caber",
 		"all": [
-			"Ullapool Caber"
+			"The Ullapool Caber"
 		]
 	},
 
@@ -428,8 +428,7 @@ weapon_associations = {
 			"Natascha",
 			"The Brass Beast",
 			"Tomislav",
-			"The Huo-Long Heater",
-			"Deflector (MvM only)"
+			"The Huo-Long Heater"
 		]
 	},
 	"tf_weapon_shotgun_hwg": {
@@ -479,7 +478,7 @@ weapon_associations = {
 			"The Bat Outta Hell",
 			"Memory Maker",
 			"The Ham Shank",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
 			"The Prinny Machete"
@@ -567,7 +566,7 @@ weapon_associations = {
 			"The Jag",
 			"The Eureka Effect",
 			"Saxxy",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Necro Smasher",
 			"The Prinny Machete"
 		]
@@ -633,7 +632,7 @@ weapon_associations = {
 			"The Bat Outta Hell",
 			"Memory Maker",
 			"The Ham Shank",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
 			"The Prinny Machete"
@@ -669,7 +668,7 @@ weapon_associations = {
 		"code": "tf_weapon_sniperrifle_decap",
 		"class": "Sniper",
 		"slot": 1,
-		"display": "The Bazaar Bargain",
+		"display": "Bazaar Bargain",
 		"all": [
 			"The Bazaar Bargain"
 		]
@@ -718,7 +717,7 @@ weapon_associations = {
 			"The Bat Outta Hell",
 			"Memory Maker",
 			"The Ham Shank",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
 			"The Prinny Machete"
@@ -765,9 +764,9 @@ weapon_associations = {
 			"Wanga Prick",
 			"Conniver's Kunai",
 			"The Big Earner",
-			"The Spy-cicle",
+			"The Spy-Cicle",
 			"Saxxy",
-			"Gold Frying Pan",
+			"Golden Frying Pan",
 			"The Prinny Machete"
 		]
 	},
@@ -778,7 +777,7 @@ weapon_associations = {
 		"class": "Misc",
 		"classes": "Soldier, Demoman",
 		"slot": 3,
-		"display": "The Half-Zatoichi",
+		"display": "Half-Zatoichi",
 		"all": [
 			"The Half-Zatoichi"
 		]
