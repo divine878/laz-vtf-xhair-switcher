@@ -128,7 +128,9 @@ class Controls(QGridLayout):
 
       assoc = weapon_associations[weapon] if weapon in weapon_associations else reverse_associations[weapon]
 
-      display_class = assoc["class"] if assoc["class"] == display_class \
+      # "classes" is optional, for weapons shared by more than one class
+      assoc_class = assoc.get("classes", assoc["class"])
+      display_class = assoc_class if assoc_class == display_class \
         or len(display_class) == 0 else multiple_string
       display_name = assoc["display"] if assoc["display"] == display_name \
         or len(display_name) == 0 else multiple_string
