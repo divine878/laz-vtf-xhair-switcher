@@ -1,7 +1,7 @@
 
 weapon_associations = {
 	# SCOUT
-		"tf_weapon_scattergun": {
+	"tf_weapon_scattergun": {
 		"code": "tf_weapon_scattergun",
 		"class": "Scout",
 		"slot": 1,
