@@ -288,27 +288,48 @@ class CrosshairApp(QApplication):
       shutil.copyfile("{}/{}".format(scripts_path, file), "{}/{}".format(backup_path, file))
       self.add_log("Backed up {} to folder {}".format(ITALIC_TAG, ITALIC_TAG).format(file, format_path_by_os(backup_path)))
 
-  def repair_scripts(self):
-    weapons = RepairDialog.getWeaponsToRepair(self.wid, self.parser.invalid_scripts)
+  def get_missing_scripts(self):
+    """ Weapons the app knows about that have no script in the crosshair folder """
+    scripts_dir = os.path.join(self.options.cfg_path, "scripts")
+    existing = [x.lower() for x in os.listdir(scripts_dir)] if os.path.isdir(scripts_dir) else []
 
-    if len(weapons) == 0:
-      return
+    return [x for x in weapon_associations if "{}.txt".format(x) not in existing]
 
+  def copy_sample_scripts(self, weapons, overwrite):
+    """ Copy the default scripts for the given weapons into the crosshair folder. Returns the ones copied """
     sample_dir = resource_path(ASSET_SAMPLE_SCRIPTS)
     scripts_dir = os.path.join(self.options.cfg_path, "scripts")
+    copied = []
 
     for weapon in weapons:
       sample_path = os.path.join(sample_dir, "{}.txt".format(weapon))
       scripts_path = os.path.join(scripts_dir, "{}.txt".format(weapon))
 
-      if not os.path.exists(sample_path):
+      if not os.path.exists(sample_path) or (os.path.exists(scripts_path) and not overwrite):
         continue
 
       shutil.copyfile(sample_path, scripts_path)
+      copied.append(weapon)
 
-    self.add_log("Repaired scripts for {}".format(ITALIC_TAG).format(", ".join(weapons)))
-    self.parse_cfgs()
-    self.populate_table()
+    return copied
+
+  def repair_scripts(self):
+    broken, missing = RepairDialog.getWeaponsToRepair(
+      self.wid, self.parser.invalid_scripts, self.get_missing_scripts(), self.options.weapon_display_type
+    )
+
+    repaired = self.copy_sample_scripts(broken, overwrite=True)
+    added = self.copy_sample_scripts(missing, overwrite=False)
+
+    if repaired:
+      self.add_log("Repaired scripts for {}".format(ITALIC_TAG).format(", ".join(repaired)))
+
+    if added:
+      self.add_log("Added missing scripts for {}".format(ITALIC_TAG).format(", ".join(added)))
+
+    if repaired or added:
+      self.parse_cfgs()
+      self.populate_table()
 
 
   def open_weapon_tweaks(self):
