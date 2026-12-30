@@ -19,7 +19,7 @@ WeaponData
 	//"viewmodel"     -viewmodel is now defined in items file
 	//"playermodel"   -playermodel is now defined in items file
 	"anim_prefix"			"building"
-	
+
 	"HasTeamSkins_Viewmodel"			"1"
 	"HasTeamSkins_Worldmodel"			"1"
 
@@ -38,11 +38,10 @@ WeaponData
 				"character"	"c"
 		}
 		"weapon_s"
-		{	
+		{
 				"font"		"WeaponIcons"
 				"character"	"c"
 		}
-
 		"ammo"
 		{
 				"file"		"sprites/a_icons1"
@@ -51,7 +50,6 @@ WeaponData
 				"width"		"73"
 				"height"	"15"
 		}
-
 		"crosshair"
 		{
 				"file"		"sprites/crosshairs"
@@ -60,7 +58,6 @@ WeaponData
 				"width"		"24"
 				"height"	"24"
 		}
-
 		"autoaim"
 		{
 				"file"		"sprites/crosshairs"

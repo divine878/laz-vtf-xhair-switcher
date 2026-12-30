@@ -6,7 +6,7 @@ WeaponData
 	"weight"			"3"
 	"WeaponType"			"primary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Primary Attributes
 	"Damage"			"6"
 	"Range"				"8192"
@@ -25,9 +25,9 @@ WeaponData
 	"AmmoPerShot"			"1"
 	"HasTeamSkins"			"1"
 	"HasTeamSkins_Viewmodel"	"1"
-	
+
 	"DoInstantEjectBrass"	"0"
-	"BrassModel"			"models/weapons/shells/shell_shotgun.mdl"	
+	"BrassModel"			"models/weapons/shells/shell_shotgun.mdl"
 	"TracerEffect"		"bullet_shotgun_tracer01"
 
 	// Buckets.
@@ -63,7 +63,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_shotgun"
 				"x"		"0"
 				"y"		"0"

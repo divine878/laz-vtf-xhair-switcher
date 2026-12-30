@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"3"
 	"WeaponType"		"secondary"
 	"ITEM_FLAG_NOITEMPICKUP" "1"
-	"HasTeamSkins_Viewmodel"			"1"	
+	"HasTeamSkins_Viewmodel"			"1"
 
 	// Attributes TF.
 	"damage"		"120"
@@ -30,7 +30,7 @@ WeaponData
 	// Buckets.
 	"bucket"		"1"
 	"bucket_position"	"0"
-	
+
 	"ExplosionSound"	"Weapon_Grenade_Pipebomb.Explode"
 	"ExplosionEffect"	"ExplosionCore_wall"
 	"ExplosionPlayerEffect"	"ExplosionCore_MidAir"
@@ -67,14 +67,13 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_pipelaunch"
 				"x"		"0"
 				"y"		"0"
 				"width"		"200"
 				"height"		"128"
 		}
-
 		"ammo"
 		{
 				"file"		"sprites/a_icons1"

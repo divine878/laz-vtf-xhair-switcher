@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"4"
 	"WeaponType"		"primary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-		
+
 	// Attributes TF.
 	"Damage"		"10"
 	"Range"			"8192"
@@ -21,8 +21,8 @@ WeaponData
 	// Ammo & Clip.
 	"primary_ammo"		"TF_AMMO_PRIMARY"
 	"secondary_ammo"	"None"
-	clip_size		40
-	default_clip		40
+	"clip_size"		"40"
+	"default_clip"		"40"
 
 	// Buckets.
 	"bucket"		"0"
@@ -40,7 +40,7 @@ WeaponData
 	SoundData
 	{
 		"reload"			"Weapon_SyringeGun.WorldReload"
-		"empty"			"Weapon_SyringeGun.ClipEmpty"	
+		"empty"			"Weapon_SyringeGun.ClipEmpty"
 		"single_shot"		"Weapon_SyringeGun.Single"
 		"burst"			"Weapon_SyringeGun.SingleCrit"
 	}
@@ -57,7 +57,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_syrgun_blue"
 				"x"		"0"
 				"y"		"0"

@@ -7,7 +7,7 @@ WeaponData
 	"weight"			"1"
 	"WeaponType"		"melee"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Attributes TF.
 	"Damage"			"35"
 	"TimeFireDelay"			"0.5"
@@ -49,7 +49,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_bat_blue"
 				"x"		"0"
 				"y"		"0"

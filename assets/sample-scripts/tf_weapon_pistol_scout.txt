@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"2"
 	"WeaponType"		"secondary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-		
+
 	// Attributes TF.
 	"Damage"		"15"
 	"Range"			"4096"
@@ -24,8 +24,8 @@ WeaponData
 	// Ammo & Clip.
 	"primary_ammo"		"TF_AMMO_SECONDARY"
 	"secondary_ammo"	"None"
-	clip_size		12
-	default_clip		12
+	"clip_size"		"12"
+	"default_clip"		"12"
 
 	// Buckets.
 	"bucket"		"1"
@@ -61,7 +61,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_pistol"
 				"x"		"0"
 				"y"		"0"

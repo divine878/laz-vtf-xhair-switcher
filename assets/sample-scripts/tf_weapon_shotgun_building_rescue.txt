@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"3"
 	"WeaponType"		"primary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Primary Attributes.
 	"Damage"		"40"
 	"Range"			"0"
@@ -29,7 +29,7 @@ WeaponData
 
 	// Buckets.
 	"bucket"		"0"
-	"bucket_position"	"0"	
+	"bucket_position"	"0"
 
 	"ExplosionEffect"		"ExplosionCore_wall"
 	"ExplosionPlayerEffect"		"ExplosionCore_MidAir"
@@ -65,7 +65,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_rl"
 				"x"		"0"
 				"y"		"0"

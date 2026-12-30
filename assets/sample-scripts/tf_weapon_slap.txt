@@ -8,7 +8,7 @@ WeaponData
 	"WeaponType"			"melee"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
 	"DontDrop"			"1"
-	
+
 	// Attributes TF.
 	"Damage"			"35"
 	"TimeFireDelay"			"1.f"
@@ -52,7 +52,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_fists_blue"
 				"x"		"0"
 				"y"		"0"

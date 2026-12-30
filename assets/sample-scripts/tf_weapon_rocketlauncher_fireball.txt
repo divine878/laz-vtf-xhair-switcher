@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"3"
 	"WeaponType"		"primary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Primary Attributes.
 	"Damage"		"90"
 	"Range"			"0"
@@ -50,7 +50,7 @@ WeaponData
 		"single_shot"	"Weapon_RPG.Single"
 		"double_shot"	"Weapon_FlameThrower.AirBurstAttack"
 //		"reload"		"Weapon_RPG.WorldReload"
-		"burst"			"Weapon_RPG.SingleCrit"	
+		"burst"			"Weapon_RPG.SingleCrit"
 	}
 
 	// Weapon Sprite data is loaded by the Client DLL.
@@ -65,7 +65,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_rl"
 				"x"		"0"
 				"y"		"0"

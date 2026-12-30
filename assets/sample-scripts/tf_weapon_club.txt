@@ -1,4 +1,4 @@
-	WeaponData
+WeaponData
 {
 	// Attributes Base.
 	"printname"			"#TF_Weapon_Club"
@@ -7,7 +7,7 @@
 	"weight"			"1"
 	"WeaponType"			"melee"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Attributes TF.
 	"Damage"			"65"
 	"TimeFireDelay"			"0.8"
@@ -48,14 +48,13 @@
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_machete"
 				"x"		"0"
 				"y"		"0"
 				"width"		"200"
 				"height"		"128"
 		}
-
 		"ammo"
 		{
 				"file"		"sprites/a_icons1"
@@ -64,7 +63,6 @@
 				"width"		"73"
 				"height"	"15"
 		}
-
 		"crosshair"
 		{
 				"file"		"sprites/crosshairs"
@@ -73,7 +71,6 @@
 				"width"		"32"
 				"height"	"32"
 		}
-
 		"autoaim"
 		{
 				"file"		"sprites/crosshairs"

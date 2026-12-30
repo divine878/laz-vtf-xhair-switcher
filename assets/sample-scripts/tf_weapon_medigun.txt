@@ -6,7 +6,7 @@ WeaponData
 	"weight"				"3"
 	"WeaponType"		"secondary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Primary Attributes
 	"Damage"				"24"
 	"Range"					"450"
@@ -27,7 +27,7 @@ WeaponData
 	//"viewmodel"     -viewmodel is now defined in _items_main.txt
 	//"playermodel"   -playermodel is now defined in _items_main.txt
 	"anim_prefix"			"shotgun"
-	
+
 	// Muzzleflash
 	"MuzzleFlashModel"	"models/effects/sentry1_muzzle/sentry1_muzzle.mdl"
 	"MuzzleFlashModelDuration"	"0.1"
@@ -52,7 +52,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_medigun_blue"
 				"x"		"0"
 				"y"		"0"

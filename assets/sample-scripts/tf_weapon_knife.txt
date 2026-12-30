@@ -7,7 +7,7 @@ WeaponData
 	"weight"			"2"
 	"WeaponType"		"melee"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-		
+
 	// Attributes TF
 	"Damage"			"40"
 	"TimeFireDelay"			"0.8"
@@ -23,7 +23,7 @@ WeaponData
 	// Buckets.
 	"bucket"			"2"
 	"bucket_position"		"0"
-	
+
 	// Model & Animation.
 	"anim_prefix"			"knife"
 
@@ -49,7 +49,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_knife"
 				"x"		"0"
 				"y"		"0"

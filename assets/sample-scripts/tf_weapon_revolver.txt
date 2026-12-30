@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"3"
 	"WeaponType"		"secondary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-		
+
 	// Attributes TF.
 	"Damage"			"40"
 	"Range"				"4096"
@@ -22,8 +22,8 @@ WeaponData
 	// Ammo & Clip.
 	"primary_ammo"		"TF_AMMO_SECONDARY"
 	"secondary_ammo"	"None"
-	clip_size			6
-	default_clip		6
+	"clip_size"			"6"
+	"default_clip"		"6"
 
 	// Buckets.
 	"bucket"		"0"
@@ -41,7 +41,7 @@ WeaponData
 	SoundData
 	{
 		"reload"		"Weapon_Revolver.WorldReload"
-		"empty"			"Weapon_Revolver.ClipEmpty"	
+		"empty"			"Weapon_Revolver.ClipEmpty"
 		"single_shot"		"Weapon_Revolver.Single"
 		"burst"			"Weapon_Revolver.SingleCrit"
 	}
@@ -58,7 +58,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_revolver"
 				"x"		"0"
 				"y"		"0"

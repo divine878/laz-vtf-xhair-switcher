@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"4"
 	"WeaponType"		"primary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	"HasTeamSkins_Viewmodel"			"1"	
+	"HasTeamSkins_Viewmodel"			"1"
 
 	// Attributes TF.
 	"damage"		"100"
@@ -52,7 +52,7 @@ WeaponData
 		"single_shot"	"Weapon_GrenadeLauncher.Single"
 		"reload"		"Weapon_GrenadeLauncher.WorldReload"
 		"special3"		"Weapon_GrenadeLauncher.ModeSwitch"
-		"burst"			"Weapon_GrenadeLauncher.SingleCrit"	
+		"burst"			"Weapon_GrenadeLauncher.SingleCrit"
 	}
 
 	// Weapon Sprite data is loaded by the Client DLL.
@@ -67,7 +67,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_grenlaunch"
 				"x"		"0"
 				"y"		"0"

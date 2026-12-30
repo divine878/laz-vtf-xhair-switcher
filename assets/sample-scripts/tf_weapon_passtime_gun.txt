@@ -4,7 +4,7 @@ WeaponData
 	"weight" "3"
 	"WeaponType" "utility"
 	"ITEM_FLAG_NOITEMPICKUP" "1"
-	"HasTeamSkins_Viewmodel" "1" 
+	"HasTeamSkins_Viewmodel" "1"
 	"DontDrop" "1"
 
 	autoswitchto 0
@@ -17,7 +17,7 @@ WeaponData
 	"secondary_ammo" "None"
 	"bucket" "0"
 	"bucket_position" "1"
-	
+
 	viewmodel models/passtime/ball/passtime_ball.mdl
 	playermodel models/passtime/ball/passtime_ball.mdl
 	"anim_prefix"		"ball"
@@ -29,7 +29,7 @@ WeaponData
 		"melee_hit"		"Rubber.ImpactHard"
 		"melee_hit_world"	"Rubber.ImpactSoft"
 		"burst"			"Weapon_Wrench.MissCrit"
-		
+
 		"special1"		"Weapon_Wrench.HitBuilding_Success"
 		"special2"		"Weapon_Wrench.HitBuilding_Failure"
 	}
@@ -45,14 +45,13 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_wrench"
 				"x"		"0"
 				"y"		"0"
 				"width"		"200"
 				"height"		"128"
 		}
-
 		"ammo"
 		{
 				"file"		"sprites/a_icons1"
@@ -61,7 +60,6 @@ WeaponData
 				"width"		"73"
 				"height"	"15"
 		}
-
 		"crosshair"
 		{
 				"file"		"sprites/crosshairs"
@@ -70,7 +68,6 @@ WeaponData
 				"width"		"32"
 				"height"	"32"
 		}
-
 		"autoaim"
 		{
 				"file"		"sprites/crosshairs"

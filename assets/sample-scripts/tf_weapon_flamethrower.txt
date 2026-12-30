@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"3"
 	"WeaponType"		"primary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Attributes TF.
 	"Damage"		"170"	// per second
 	"Range"			"0"
@@ -20,7 +20,7 @@ WeaponData
 	// Ammo & Clip.
 	"primary_ammo"		"TF_AMMO_PRIMARY"
 	"secondary_ammo"	"None"
-	clip_size		-1
+	"clip_size"		"-1"
 
 	// Buckets.
 	"bucket"		"0"
@@ -57,7 +57,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_flamethrower_blue"
 				"x"		"0"
 				"y"		"0"

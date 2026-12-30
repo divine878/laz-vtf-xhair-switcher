@@ -1,4 +1,4 @@
-	WeaponData
+WeaponData
 {
 	// Attributes Base.
 	"printname"			"#TF_Weapon_Throwable"
@@ -7,7 +7,7 @@
 	"weight"			"5"
 	"WeaponType"			"item1"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Attributes TF.
 	"Damage"			"5"
 	"DamageRadius"			"200"
@@ -20,8 +20,8 @@
 	// Ammo & Clip
 	"primary_ammo"			"TF_AMMO_GRENADES3"
 	"secondary_ammo"		"None"
-	clip_size			"-1"
-	default_clip			"1"
+	"clip_size"			"-1"
+	"default_clip"			"1"
 
 	// Buckets.	
 	"bucket"			"5"
@@ -53,14 +53,13 @@
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_machete"
 				"x"		"0"
 				"y"		"0"
 				"width"		"200"
 				"height"		"128"
 		}
-
 		"ammo"
 		{
 				"file"		"sprites/a_icons1"
@@ -69,7 +68,6 @@
 				"width"		"73"
 				"height"	"15"
 		}
-
 		"crosshair"
 		{
 				"file"		"sprites/crosshairs"
@@ -78,7 +76,6 @@
 				"width"		"32"
 				"height"	"32"
 		}
-
 		"autoaim"
 		{
 				"file"		"sprites/crosshairs"

@@ -10,7 +10,7 @@ WeaponData
 	"HasTeamSkins_Worldmodel"			"1"
 	"AutoSwitchTo"			"1"
 	"MeleeWeapon"			"1"
-	
+
 	// Ammo & Clip
 	"primary_ammo"			"TF_AMMO_GRENADES2"
 	"secondary_ammo"		"None"
@@ -41,14 +41,13 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_pda"
 				"x"		"0"
 				"y"		"0"
 				"width"		"200"
 				"height"		"128"
 		}
-
 		"ammo"
 		{
 				"file"		"sprites/a_icons1"
@@ -57,7 +56,6 @@ WeaponData
 				"width"		"73"
 				"height"	"15"
 		}
-
 		"crosshair"
 		{
 				"file"		"sprites/crosshairs"
@@ -66,7 +64,6 @@ WeaponData
 				"width"		"24"
 				"height"	"24"
 		}
-
 		"autoaim"
 		{
 				"file"		"sprites/crosshairs"

@@ -6,7 +6,7 @@ WeaponData
 	"weight"		"2"
 	"WeaponType"		"secondary"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-		
+
 	// Attributes TF.
 	"Damage"		"7"
 	"Range"			"256"
@@ -38,7 +38,7 @@ WeaponData
 	SoundData
 	{
 		"reload"			"Weapon_Pistol.WorldReload"
-		"empty"			"Weapon_Pistol.ClipEmpty"	
+		"empty"			"Weapon_Pistol.ClipEmpty"
 		"single_shot"		"Weapon_Pistol.Single"
 		"burst"			"Weapon_Pistol.SingleCrit"
 	}
@@ -55,7 +55,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_pistol"
 				"x"		"0"
 				"y"		"0"

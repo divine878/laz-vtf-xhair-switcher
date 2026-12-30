@@ -7,7 +7,7 @@ WeaponData
 	"WeaponType"		"item1"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
 	"MeleeWeapon"			"1"
-	
+
 	// Attributes TF.
 	"Damage"		"4"
 	"Range"			"8192"
@@ -15,7 +15,7 @@ WeaponData
 	"Spread"		"0.0"
 	"TimeFireDelay"		"1.5"
 	"ProjectileType"	"projectile_bullet"
-	
+
 	"DoInstantEjectBrass"	"0"
 	"BrassModel"		"models/weapons/shells/shell_sniperrifle.mdl"
 
@@ -46,7 +46,7 @@ WeaponData
 	{
 		"single_shot"		"Weapon_SniperRifle.Single"
 		"reload"		"Weapon_SniperRifle.WorldReload"
-		"empty"			"Weapon_SniperRifle.ClipEmpty"	
+		"empty"			"Weapon_SniperRifle.ClipEmpty"
 		"burst"			"Weapon_SniperRifle.SingleCrit"
 	}
 
@@ -62,7 +62,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_sniper"
 				"x"		"0"
 				"y"		"0"

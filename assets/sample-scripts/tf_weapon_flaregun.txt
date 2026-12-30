@@ -6,7 +6,7 @@ WeaponData
 	"weight"			"4"
 	"WeaponType"			"item1"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-		
+
 	// Attributes TF.
 	"Damage"			"30"
 	"Range"				"8192"
@@ -22,8 +22,8 @@ WeaponData
 	// Ammo & Clip.
 	"primary_ammo"			"TF_AMMO_SECONDARY"
 	"secondary_ammo"		"None"
-	clip_size			"-1"
-	default_clip			"12"
+	"clip_size"			"-1"
+	"default_clip"			"12"
 
 	// Buckets.
 	"bucket"			"1"
@@ -48,7 +48,7 @@ WeaponData
 	{
 		"single_shot"		"Weapon_FlareGun.Single"
 		"reload"		"Weapon_FlareGun.WorldReload"
-		"empty"			"Weapon_FlareGun.ClipEmpty"	
+		"empty"			"Weapon_FlareGun.ClipEmpty"
 		"burst"			"Weapon_FlareGun.SingleCrit"
 		"special2"		"Player.UseDeny"
 	}
@@ -65,7 +65,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_pistol"
 				"x"		"0"
 				"y"		"0"

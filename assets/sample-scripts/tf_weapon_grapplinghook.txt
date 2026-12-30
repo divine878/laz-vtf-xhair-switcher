@@ -7,7 +7,7 @@ WeaponData
 	"WeaponType"		"item1"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
 	"AutoSwitchTo"			"0"
-	
+
 	// Primary Attributes.
 	"Damage"		"10"
 	"Range"			"0"
@@ -28,7 +28,7 @@ WeaponData
 
 	// Buckets.
 	"bucket"		"5"
-	"bucket_position"	"0"	
+	"bucket_position"	"0"
 
 	"ExplosionEffect"		"ExplosionCore_wall"
 	"ExplosionPlayerEffect"		"ExplosionCore_MidAir"
@@ -46,7 +46,7 @@ WeaponData
 	SoundData
 	{
 		"single_shot"		"WeaponGrapplingHook.Shoot"
-		"burst"			"Weapon_CompoundBow.SingleCrit"	
+		"burst"			"Weapon_CompoundBow.SingleCrit"
 		"reload"		"Weapon_CompoundBow.WorldReload"
 	}
 
@@ -62,7 +62,7 @@ WeaponData
 				"height"		"128"
 		}
 		"weapon_s"
-		{	
+		{
 				"file"		"sprites/bucket_rl"
 				"x"		"0"
 				"y"		"0"
