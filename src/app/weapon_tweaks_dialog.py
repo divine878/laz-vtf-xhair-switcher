@@ -58,7 +58,7 @@ class WeaponTweaksDialog(QDialog):
       self.explosion_inputs[key] = edit
       explosion_layout.addWidget(edit)
 
-    self.reset_button = QPushButton("Reset to default")
+    self.reset_button = QPushButton("Reset to Default")
     self.reset_button.clicked.connect(self.on_reset_clicked)
     explosion_layout.addWidget(self.reset_button)
 
