@@ -1,5 +1,5 @@
 # laz-vtf-crosshair-switcher
-![crosshair_ICXozgybYe](https://i.imgur.com/lk6ydlF.png)
+![Crosshair switcher screenshot](docs/images/screenshot.png)
 
 # Version
 4.0
