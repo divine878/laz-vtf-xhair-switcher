@@ -2,7 +2,7 @@ import re
 import string
 from collections import OrderedDict
 from sysconfig import parse_config_h
-from constants.regex import RE_BRACKET_OPEN, RE_BRACKET_CLOSE, RE_DATA, RE_COMMENT, RE_HEADER
+from constants.regex import RE_BRACKET_OPEN, RE_BRACKET_CLOSE, RE_DATA, RE_COMMENT, RE_HEADER, RE_INLINE_COMMENT
 from constants.constants import REQUIRED_CFG
 
 def get_header_sub_index(cfg, header_match, index):
@@ -53,6 +53,9 @@ class CfgParser:
 
     if len(cfg) == 0:
         return {}
+
+    # Drop comments that follow a setting on the same line, otherwise the whole line would be skipped
+    cfg = [re.sub(RE_INLINE_COMMENT, r'\1', ln) for ln in cfg]
 
     it = 0
     cmts = 0
