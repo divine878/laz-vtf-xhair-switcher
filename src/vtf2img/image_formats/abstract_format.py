@@ -26,7 +26,7 @@ class AbstractFormat:
         self.buffer = buffer
 
     def read(self) -> Image:
-        position = (self.buffer.getbuffer().nbytes) - self.image_size
+        position = self.header.image_end - self.image_size
         self.buffer.seek(position)
         rgba_pixels = self._convert_to_rgba()
         rgba_pixels = bytes(rgba_pixels)
