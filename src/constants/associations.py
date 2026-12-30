@@ -8,7 +8,7 @@ weapon_associations = {
 		"display": "Scatterguns",
 		"all": [
 			"Scattergun",
-			"Force-A-Nature",
+			"The Force-A-Nature",
 			"The Back Scatter"
 		]
 	},
@@ -21,15 +21,6 @@ weapon_associations = {
 			"The Shortstop"
 		]
 	},
-	"tf_weapon_pep_brawler_blaster": {
-		"code": "tf_weapon_pep_brawler_blaster",
-		"class": "Scout",
-		"slot": 1,
-		"display": "Baby Face's Blaster",
-		"all": [
-			"Baby Face's Blaster"
-		]
-	},
 	"tf_weapon_soda_popper": {
 		"code": "tf_weapon_soda_popper",
 		"class": "Scout",
@@ -39,6 +30,15 @@ weapon_associations = {
 			"The Soda Popper"
 		]
 	},
+	"tf_weapon_pep_brawler_blaster": {
+		"code": "tf_weapon_pep_brawler_blaster",
+		"class": "Scout",
+		"slot": 1,
+		"display": "Baby Face's Blaster",
+		"all": [
+			"Baby Face's Blaster"
+		]
+	},
 	"tf_weapon_pistol_scout": {
 		"code": "tf_weapon_pistol_scout",
 		"class": "Scout",
@@ -46,8 +46,18 @@ weapon_associations = {
 		"display": "Stock Pistols",
 		"all": [
 			"Pistol",
-			"Lugermorph",
-			"The C.A.P.P.E.R."
+			"The Lugermorph",
+			"The C.A.P.P.E.R"
+		]
+	},
+	"tf_weapon_handgun_scout_secondary": {
+		"code": "tf_weapon_handgun_scout_secondary",
+		"class": "Scout",
+		"slot": 2,
+		"display": "Winger/Pocket Pistol",
+		"all": [
+			"The Winger",
+			"Pretty Boy's Pocket Pistol"
 		]
 	},
 	"tf_weapon_lunchbox_drink": {
@@ -60,16 +70,6 @@ weapon_associations = {
 			"Crit-a-Cola"
 		]
 	},
-	"tf_weapon_handgun_scout_secondary": {
-		"code": "tf_weapon_handgun_scout_secondary",
-		"class": "Scout",
-		"slot": 2,
-		"display": "Winger/Pocket Pistol",
-		"all": [
-			"The Winger",
-			"Pocket Pistol"
-		]
-	},
 	"tf_weapon_bat": {
 		"code": "tf_weapon_bat",
 		"class": "Scout",
@@ -77,24 +77,24 @@ weapon_associations = {
 		"display": "Most Melee",
 		"all": [
 			"Bat",
+			"Batsaber",
 			"The Candy Cane",
 			"The Boston Basher",
-			"Sun-on-a-Stick",
+			"The Three-Rune Blade",
+			"The Sun-on-a-Stick",
 			"The Fan O'War",
 			"The Atomizer",
-			"Three-Rune Blade",
-			"Batsaber",
-			"Frying Pan",
 			"Saxxy",
+			"The Frying Pan",
 			"The Conscientious Objector",
 			"The Freedom Staff",
 			"The Bat Outta Hell",
-			"The Memory Maker",
+			"Memory Maker",
 			"The Ham Shank",
 			"Gold Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 	"tf_weapon_bat_fish": {
@@ -107,15 +107,6 @@ weapon_associations = {
 			"Unarmed Combat",
 		]
 	},
-	"tf_weapon_bat_giftwrap": {
-		"code": "tf_weapon_bat_giftwrap",
-		"class": "Scout",
-		"slot": 3,
-		"display": "Wrap Assassin",
-		"all": [
-			"The Wrap Assassin"
-		]
-	},
 	"tf_weapon_bat_wood": {
 		"code": "tf_weapon_bat_wood",
 		"class": "Scout",
@@ -123,6 +114,15 @@ weapon_associations = {
 		"display": "Sandman",
 		"all": [
 			"The Sandman"
+		]
+	},
+	"tf_weapon_bat_giftwrap": {
+		"code": "tf_weapon_bat_giftwrap",
+		"class": "Scout",
+		"slot": 3,
+		"display": "Wrap Assassin",
+		"all": [
+			"The Wrap Assassin"
 		]
 	},
 
@@ -134,20 +134,11 @@ weapon_associations = {
 		"display": "Rocket Launcher",
 		"all": [
 			"Rocket Launcher",
-			"The Black Box",
-			"Rocket Jumper",
-			"The Liberty Launcher",
 			"The Original",
+			"The Black Box",
+			"The Rocket Jumper",
+			"The Liberty Launcher",
 			"The Beggar's Bazooka"
-		]
-	},
-	"tf_weapon_particle_cannon": {
-		"code": "tf_weapon_particle_cannon",
-		"class": "Soldier",
-		"slot": 1,
-		"display": "Cow Mangler 5000",
-		"all": [
-			"Cow Mangler 5000"
 		]
 	},
 	"tf_weapon_rocketlauncher_directhit": {
@@ -157,6 +148,15 @@ weapon_associations = {
 		"display": "Direct Hit",
 		"all": [
 			"The Direct Hit"
+		]
+	},
+	"tf_weapon_particle_cannon": {
+		"code": "tf_weapon_particle_cannon",
+		"class": "Soldier",
+		"slot": 1,
+		"display": "Cow Mangler 5000",
+		"all": [
+			"The Cow Mangler 5000"
 		]
 	},
 	"tf_weapon_rocketlauncher_airstrike": {
@@ -176,7 +176,7 @@ weapon_associations = {
 		"all": [
 			"Soldier's Shotgun",
 			"The Reserve Shooter",
-			"Panic Attack"
+			"The Panic Attack"
 		]
 	},
 	"tf_weapon_buff_item": {
@@ -208,17 +208,20 @@ weapon_associations = {
 			"Shovel",
 			"The Equalizer",
 			"The Pain Train",
-			"Frying Pan",
-			"The Market Gardener",
 			"The Disciplinary Action",
+			"The Market Gardener",
+			"The Escape Plan",
+			"Saxxy",
+			"The Frying Pan",
 			"The Conscientious Objector",
 			"The Freedom Staff",
 			"The Bat Outta Hell",
-			"The Memory Maker",
+			"Memory Maker",
+			"The Ham Shank",
 			"Gold Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 
@@ -230,10 +233,11 @@ weapon_associations = {
 		"display": "Flamethrowers",
 		"all": [
 			"Flame Thrower",
-			"The Backburner",
-			"The Phlogistinator",
 			"The Rainblower",
-			"Nostromo Napalmer"
+			"The Nostromo Napalmer",
+			"The Backburner",
+			"The Degreaser",
+			"The Phlogistinator"
 		]
 	},
 	"tf_weapon_rocketlauncher_fireball": {
@@ -242,7 +246,7 @@ weapon_associations = {
 		"slot": 1,
 		"display": "Dragon's Fury",
 		"all": [
-			"Dragon's Fury"
+			"The Dragon's Fury"
 		]
 	},
 	"tf_weapon_shotgun_pyro": {
@@ -253,8 +257,7 @@ weapon_associations = {
 		"all": [
 			"Pyro's Shotgun",
 			"The Reserve Shooter",
-			"Panic Attack",
-			"Thermal Thruster"
+			"The Panic Attack"
 		]
 	},
 	"tf_weapon_flaregun": {
@@ -264,7 +267,7 @@ weapon_associations = {
 		"display": "Flare Guns",
 		"all": [
 			"The Flare Gun",
-			"The Detonator",
+			"Detonator",
 			"The Scorch Shot"
 		]
 	},
@@ -274,7 +277,7 @@ weapon_associations = {
 		"slot": 2,
 		"display": "Manmelter",
 		"all": [
-			"Manmelter"
+			"The Manmelter"
 		]
 	},
 	"tf_weapon_rocketpack": {
@@ -283,7 +286,7 @@ weapon_associations = {
 		"slot": 2,
 		"display": "Thermal Thruster",
 		"all": [
-			"Thermal Thruster"
+			"The Thermal Thruster"
 		]
 	},
 	"tf_weapon_fireaxe": {
@@ -293,26 +296,26 @@ weapon_associations = {
 		"display": "Most Melee",
 		"all": [
 			"Fire Axe",
+			"The Lollichop",
 			"The Axtinguisher",
-			"Homewrecker",
+			"The Postal Pummeler",
+			"The Homewrecker",
+			"The Maul",
 			"The Powerjack",
-			"Frying Pan",
 			"The Back Scratcher",
 			"Sharpened Volcano Fragment",
-			"Saxxy",
-			"The Postal Pummeler",
-			"The Maul",
-			"The Conscientious Objector",
 			"The Third Degree",
-			"The Lollichop",
+			"Saxxy",
+			"The Frying Pan",
+			"The Conscientious Objector",
 			"The Freedom Staff",
 			"The Bat Outta Hell",
-			"The Memory Maker",
+			"Memory Maker",
 			"The Ham Shank",
 			"Gold Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 	"tf_weapon_breakable_sign": {
@@ -321,7 +324,7 @@ weapon_associations = {
 		"slot": 3,
 		"display": "Neon Annihilator",
 		"all": [
-			"Neon Annihilator"
+			"The Neon Annihilator"
 		]
 	},
 	"tf_weapon_slap": {
@@ -330,7 +333,7 @@ weapon_associations = {
 		"slot": 3,
 		"display": "Hot Hand",
 		"all": [
-			"Hot Hand"
+			"The Hot Hand"
 		]
 	},
 
@@ -363,7 +366,7 @@ weapon_associations = {
 		"all": [
 			"Stickybomb Launcher",
 			"The Scottish Resistance",
-			"Sticky Jumper",
+			"The Sticky Jumper",
 			"The Quickiebomb Launcher"
 		]
 	},
@@ -375,16 +378,18 @@ weapon_associations = {
 		"all": [
 			"Bottle",
 			"The Scottish Handshake",
-			"Frying Pan",
+			"The Pain Train",
 			"Saxxy",
+			"The Frying Pan",
 			"The Conscientious Objector",
 			"The Freedom Staff",
 			"The Bat Outta Hell",
-			"The Memory Maker",
+			"Memory Maker",
 			"The Ham Shank",
+			"Gold Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 	"tf_weapon_sword": {
@@ -394,11 +399,11 @@ weapon_associations = {
 		"display": "Swords",
 		"all": [
 			"The Eyelander",
-			"The Scotsman's Skullcutter",
 			"Horseless Headless Horsemann's Headtaker",
+			"Nessie's Nine Iron",
+			"The Scotsman's Skullcutter",
 			"The Claidheamh Mòr",
-			"The Persian Persuader",
-			"Nessie's Nine Iron"
+			"The Persian Persuader"
 		]
 	},
 	"tf_weapon_stickbomb": {
@@ -419,12 +424,12 @@ weapon_associations = {
 		"display": "Miniguns",
 		"all": [
 			"Minigun",
+			"The Iron Curtain",
 			"Natascha",
-			"Iron Curtain",
 			"The Brass Beast",
 			"Tomislav",
 			"The Huo-Long Heater",
-			"Deflector (MvM only?)"
+			"Deflector (MvM only)"
 		]
 	},
 	"tf_weapon_shotgun_hwg": {
@@ -435,7 +440,7 @@ weapon_associations = {
 		"all": [
 			"Heavy's Shotgun",
 			"The Family Business",
-			"Panic Attack"
+			"The Panic Attack"
 		]
 	},
 	"tf_weapon_lunchbox": {
@@ -444,12 +449,12 @@ weapon_associations = {
 		"slot": 2,
 		"display": "Sandvich/Other food",
 		"all": [
-			"Sandvich",
-			"The Dalokohs Bar",
-			"The Buffalo Steak Sandvich",
-			"Fishcake",
+			"The Sandvich",
 			"Robo-Sandvich",
-			"Second Banana"
+			"The Dalokohs Bar",
+			"Fishcake",
+			"The Buffalo Steak Sandvich",
+			"The Second Banana"
 		]
 	},
 	"tf_weapon_fists": {
@@ -459,26 +464,25 @@ weapon_associations = {
 		"display": "Melee",
 		"all": [
 			"Fists",
+			"The Apoco-Fists",
 			"The Killing Gloves of Boxing",
-			"Gloves of Running Urgently",
-			"Frying Pan",
-			"Warrior's Spirit",
-			"Fists of Steel",
-			"Saxxy",
+			"The Gloves of Running Urgently",
+			"The Bread Bite",
+			"The Warrior's Spirit",
+			"The Fists of Steel",
 			"The Eviction Notice",
-			"The Conscientious Objector",
-			"Apoco-Fists",
 			"The Holiday Punch",
+			"Saxxy",
+			"The Frying Pan",
+			"The Conscientious Objector",
 			"The Freedom Staff",
 			"The Bat Outta Hell",
-			"The Memory Maker",
+			"Memory Maker",
 			"The Ham Shank",
 			"Gold Frying Pan",
-			"The Bread Bite",
 			"The Necro Smasher",
 			"The Crossing Guard",
-			"Gloves of Running Urgently MvM",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 
@@ -491,16 +495,16 @@ weapon_associations = {
 		"all": [
 			"Engineer's Shotgun",
 			"The Widowmaker",
-			"Panic Attack"
+			"The Panic Attack"
 		]
 	},
 	"tf_weapon_sentry_revenge": {
 		"code": "tf_weapon_sentry_revenge",
 		"class": "Engineer",
 		"slot": 1,
-		"display": "The Frontier Justice",
+		"display": "Frontier Justice",
 		"all": [
-			"The Frontier Justice"
+			"Frontier Justice"
 		]
 	},
 	"tf_weapon_drg_pomson": {
@@ -528,7 +532,7 @@ weapon_associations = {
 		"display": "Pistols",
 		"all": [
 			"Engineer's Pistol",
-			"Lugermorph",
+			"The Lugermorph",
 			"The C.A.P.P.E.R"
 		]
 	},
@@ -548,7 +552,7 @@ weapon_associations = {
 		"slot": 2,
 		"display": "Short Circuit",
 		"all": [
-			"Short Circuit"
+			"The Short Circuit"
 		]
 	},
 	"tf_weapon_wrench": {
@@ -558,15 +562,14 @@ weapon_associations = {
 		"display": "Most Melee",
 		"all": [
 			"Wrench",
+			"The Golden Wrench",
 			"The Southern Hospitality",
-			"Golden Wrench",
 			"The Jag",
-			"Saxxy",
 			"The Eureka Effect",
+			"Saxxy",
 			"Gold Frying Pan",
 			"The Necro Smasher",
-			"Nutcracker",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 	"tf_weapon_robot_arm": {
@@ -619,21 +622,21 @@ weapon_associations = {
 		"display": "Melee",
 		"all": [
 			"Bonesaw",
-			"The Ubersaw",
+			"The Übersaw",
 			"The Vita-Saw",
-			"Frying Pan",
-			"Amputator",
+			"The Amputator",
 			"The Solemn Vow",
 			"Saxxy",
+			"The Frying Pan",
 			"The Conscientious Objector",
 			"The Freedom Staff",
 			"The Bat Outta Hell",
-			"The Memory Maker",
+			"Memory Maker",
 			"The Ham Shank",
 			"Gold Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 
@@ -645,12 +648,11 @@ weapon_associations = {
 		"display": "Rifles",
 		"all": [
 			"Sniper Rifle",
-			"The Sydney Sleeper",
-			"The Bazaar Bargain",
-			"The Machina",
-			"The Hitman's Heatmaker",
 			"The AWPer Hand",
-			"Shooting Star"
+			"The Sydney Sleeper",
+			"The Machina",
+			"The Shooting Star",
+			"The Hitman's Heatmaker"
 		]
 	},
 	"tf_weapon_compound_bow": {
@@ -708,18 +710,18 @@ weapon_associations = {
 			"Kukri",
 			"The Tribalman's Shiv",
 			"The Bushwacka",
-			"Frying Pan",
 			"The Shahanshah",
 			"Saxxy",
+			"The Frying Pan",
 			"The Conscientious Objector",
 			"The Freedom Staff",
 			"The Bat Outta Hell",
-			"The Memory Maker",
+			"Memory Maker",
 			"The Ham Shank",
 			"Gold Frying Pan",
 			"The Necro Smasher",
 			"The Crossing Guard",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 
@@ -731,9 +733,9 @@ weapon_associations = {
 		"display": "Revolvers",
 		"all": [
 			"Revolver",
+			"The Big Kill",
 			"The Ambassador",
-			"Big Kill",
-			"L'Etranger",
+			"L'Étranger",
 			"The Enforcer",
 			"The Diamondback"
 		]
@@ -745,9 +747,9 @@ weapon_associations = {
 		"display": "Sappers",
 		"all": [
 			"Sapper",
-			"The Red-Tape Recorder",
 			"The Ap-Sap",
-			"The Snack Attack"
+			"The Snack Attack",
+			"The Red-Tape Recorder"
 		]
 	},
 	"tf_weapon_knife": {
@@ -757,16 +759,16 @@ weapon_associations = {
 		"display": "Melee",
 		"all": [
 			"Knife",
-			"Your Eternal Reward",
-			"Conniver's Kunai",
-			"Saxxy",
-			"The Big Earner",
-			"The Wanga Prick",
 			"The Sharp Dresser",
-			"The Spy-cicle",
 			"The Black Rose",
+			"Your Eternal Reward",
+			"Wanga Prick",
+			"Conniver's Kunai",
+			"The Big Earner",
+			"The Spy-cicle",
+			"Saxxy",
 			"Gold Frying Pan",
-			"Prinny Machete"
+			"The Prinny Machete"
 		]
 	},
 
@@ -788,12 +790,12 @@ weapon_associations = {
 		"slot": 2,
 		"display": "Alternative Secondaries",
 		"all": [
+			"The Flying Guillotine",
+			"The Mad Milk",
+			"The Mutated Milk",
+			"The Gas Passer",
 			"Jarate",
-			"The Self-Aware Beauty Mark",
-			"Gas Passer",
-			"Mad Milk",
-			"Mutated Milk",
-			"The Flying Guillotine"
+			"The Self-Aware Beauty Mark"
 		]
 	},
 	"tf_weapon_grapplinghook": {
