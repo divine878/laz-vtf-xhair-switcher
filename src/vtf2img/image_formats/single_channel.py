@@ -33,15 +33,3 @@ class P8(I8):
     """
 
     id = 7
-
-
-class A8(PixelFormat):
-    """ Only alpha, the color is always black """
-
-    id = 8
-    has_alpha = True
-    pixel_size = 1
-
-    @staticmethod
-    def _pixel_to_rgba(pixel):
-        return 0, 0, 0, pixel[0]
