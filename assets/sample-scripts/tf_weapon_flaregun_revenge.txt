@@ -30,7 +30,7 @@ WeaponData
 	"ExplosionSound"	"Default.FlareImpact"
 	"ExplosionEffect"	"flaregun_destroyed"
 	"ExplosionWaterEffect"	"flaregun_destroyed"
-	"ExplosionPlayerEffect"	"flaregun_destroyed"	// this is also in air expolosion - not player
+	"ExplosionPlayerEffect"	"flaregun_destroyed"	// this is also in air explosion - not player
 	// Animation.
 	"anim_prefix"	"mm"
 	// Sounds.
