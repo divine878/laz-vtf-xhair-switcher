@@ -2,7 +2,7 @@ from PyQt6.QtWidgets import *
 from PyQt6.QtGui import *
 from PyQt6.QtCore import *
 
-from weapon_tweaks import EXPLOSION_KEYS, get_explosion_defaults, \
+from weapon_tweaks import EXPLOSION_KEYS, MUZZLEFLASH_KEY, BRASS_KEY, get_explosion_defaults, \
   get_current_explosion_values, apply_explosion_effects, \
   get_muzzleflash_state, set_muzzleflash_enabled, snapshot_weapon_files
 
@@ -32,7 +32,7 @@ class WeaponTweaksDialog(QDialog):
     self.result_summary = None
 
     self.setWindowTitle("Weapon Tweaks")
-    self.setFixedSize(360, 380)
+    self.setFixedSize(360, 420)
 
     main_layout = QVBoxLayout()
 
@@ -65,20 +65,29 @@ class WeaponTweaksDialog(QDialog):
     explosion_group.setLayout(explosion_layout)
     main_layout.addWidget(explosion_group)
 
-    # --- Section 2: Muzzle flash toggle ---
-    muzzle_group = QGroupBox("Muzzle Flash")
-    muzzle_group.setToolTip("Applies to every weapon script")
-    muzzle_layout = QVBoxLayout()
+    # --- Section 2: Firing effects (muzzle flash + shell ejection toggles) ---
+    firing_group = QGroupBox("Firing Effects")
+    firing_group.setToolTip("Applies to every weapon script")
+    firing_layout = QVBoxLayout()
 
     self.muzzle_button = QPushButton()
     self.muzzle_button.setCheckable(True)
-    self.muzzle_button.setChecked(get_muzzleflash_state(scripts_dir))
-    self.muzzle_button.clicked.connect(self.update_muzzle_button_text)
-    self.update_muzzle_button_text()
+    self.muzzle_button.setChecked(get_muzzleflash_state(scripts_dir, [MUZZLEFLASH_KEY]))
+    self.muzzle_button.setToolTip("Turns the MuzzleFlashParticleEffect line on or off")
+    self.muzzle_button.clicked.connect(self.update_toggle_texts)
 
-    muzzle_layout.addWidget(self.muzzle_button)
-    muzzle_group.setLayout(muzzle_layout)
-    main_layout.addWidget(muzzle_group)
+    self.brass_button = QPushButton()
+    self.brass_button.setCheckable(True)
+    self.brass_button.setChecked(get_muzzleflash_state(scripts_dir, [BRASS_KEY]))
+    self.brass_button.setToolTip("Turns the BrassModel (ejected shell casing) line on or off")
+    self.brass_button.clicked.connect(self.update_toggle_texts)
+
+    self.update_toggle_texts()
+
+    firing_layout.addWidget(self.muzzle_button)
+    firing_layout.addWidget(self.brass_button)
+    firing_group.setLayout(firing_layout)
+    main_layout.addWidget(firing_group)
 
     main_layout.addStretch(1)
 
@@ -93,8 +102,9 @@ class WeaponTweaksDialog(QDialog):
 
     self.setLayout(main_layout)
 
-  def update_muzzle_button_text(self):
+  def update_toggle_texts(self):
     self.muzzle_button.setText("Muzzle Flash: {}".format("ON" if self.muzzle_button.isChecked() else "OFF"))
+    self.brass_button.setText("Shell Ejection: {}".format("ON" if self.brass_button.isChecked() else "OFF"))
 
   def on_reset_clicked(self):
     defaults = get_explosion_defaults(self.sample_dir)
@@ -109,7 +119,10 @@ class WeaponTweaksDialog(QDialog):
     explosion_files = apply_explosion_effects(self.scripts_dir, values)
 
     muzzle_enabled = self.muzzle_button.isChecked()
-    muzzle_files = set_muzzleflash_enabled(self.scripts_dir, muzzle_enabled)
+    muzzle_files = set_muzzleflash_enabled(self.scripts_dir, muzzle_enabled, [MUZZLEFLASH_KEY])
+
+    brass_enabled = self.brass_button.isChecked()
+    brass_files = set_muzzleflash_enabled(self.scripts_dir, brass_enabled, [BRASS_KEY])
 
     # Keep only the files that actually changed, so undo/redo can put them back
     after = snapshot_weapon_files(self.scripts_dir)
@@ -122,6 +135,8 @@ class WeaponTweaksDialog(QDialog):
       "explosion_values": {k: v for k, v in values.items() if v},
       "muzzle_enabled": muzzle_enabled,
       "muzzle_files": muzzle_files,
+      "brass_enabled": brass_enabled,
+      "brass_files": brass_files,
     }
 
     self.done(QDialog.DialogCode.Accepted)

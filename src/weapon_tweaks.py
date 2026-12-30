@@ -13,7 +13,11 @@ EXPLOSION_FILES = [
 
 EXPLOSION_KEYS = ["ExplosionEffect", "ExplosionPlayerEffect", "ExplosionWaterEffect"]
 
-MUZZLEFLASH_KEYS = ["BrassModel", "MuzzleFlashParticleEffect"]
+MUZZLEFLASH_KEY = "MuzzleFlashParticleEffect"
+BRASS_KEY = "BrassModel"
+
+# Kept for anything that wants "both firing effects" at once
+MUZZLEFLASH_KEYS = [BRASS_KEY, MUZZLEFLASH_KEY]
 
 RE_WEAPON_FILE = re.compile(r'^tf_weapon_[a-zA-Z_]+\.txt$')
 
@@ -139,11 +143,13 @@ def _muzzleflash_prefix_match(line, key):
   return re.match(pattern, line)
 
 
-def get_muzzleflash_state(scripts_dir):
+def get_muzzleflash_state(scripts_dir, keys=None):
   """
-  Scan all tf_weapon_*.txt files and infer the current overall on/off state
-  (True = uncommented/on). Defaults to True if no matching lines are found anywhere.
+  Scan all tf_weapon_*.txt files and infer the current overall on/off state of the given
+  keys (default: both BrassModel and MuzzleFlashParticleEffect). True = uncommented/on.
+  Defaults to True if no matching lines are found anywhere.
   """
+  keys = MUZZLEFLASH_KEYS if keys is None else keys
   on_count = 0
   off_count = 0
 
@@ -160,7 +166,7 @@ def get_muzzleflash_state(scripts_dir):
       continue
 
     for line in _read_lines(path):
-      for key in MUZZLEFLASH_KEYS:
+      for key in keys:
         m = _muzzleflash_prefix_match(line, key)
         if m:
           if m.group(2):
@@ -174,14 +180,16 @@ def get_muzzleflash_state(scripts_dir):
   return on_count >= off_count
 
 
-def set_muzzleflash_enabled(scripts_dir, enabled):
+def set_muzzleflash_enabled(scripts_dir, enabled, keys=None):
   """
-  Comment (off) or uncomment (on) BrassModel / MuzzleFlashParticleEffect lines across
-  every tf_weapon_*.txt file in scripts_dir. Only those two keys' lines are ever touched;
-  everything else in each file is left exactly as-is.
+  Comment (off) or uncomment (on) the given keys' lines across every tf_weapon_*.txt file
+  in scripts_dir. keys defaults to both BrassModel and MuzzleFlashParticleEffect; pass
+  [MUZZLEFLASH_KEY] or [BRASS_KEY] to control just one. Only those keys' lines are ever
+  touched; everything else in each file is left exactly as-is.
 
   Returns the list of filenames that were actually modified.
   """
+  keys = MUZZLEFLASH_KEYS if keys is None else keys
   changed_files = []
 
   if not os.path.isdir(scripts_dir):
@@ -200,7 +208,7 @@ def set_muzzleflash_enabled(scripts_dir, enabled):
     file_changed = False
 
     for i, line in enumerate(lines):
-      for key in MUZZLEFLASH_KEYS:
+      for key in keys:
         m = _muzzleflash_prefix_match(line, key)
 
         if not m:

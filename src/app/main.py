@@ -318,6 +318,10 @@ class CrosshairApp(QApplication):
       state = "Enabled" if result["muzzle_enabled"] else "Disabled"
       self.add_log("{} muzzle flash for {}".format(state, ITALIC_TAG).format(", ".join(result["muzzle_files"])))
 
+    if result["brass_files"]:
+      state = "Enabled" if result["brass_enabled"] else "Disabled"
+      self.add_log("{} shell ejection for {}".format(state, ITALIC_TAG).format(", ".join(result["brass_files"])))
+
     if result["undo_before"]:
       parts = []
 
@@ -326,6 +330,9 @@ class CrosshairApp(QApplication):
 
       if result["muzzle_files"]:
         parts.append("muzzle flash {}".format("on" if result["muzzle_enabled"] else "off"))
+
+      if result["brass_files"]:
+        parts.append("shell ejection {}".format("on" if result["brass_enabled"] else "off"))
 
       self.options.history.add_file_item(result["undo_before"], result["undo_after"], "Weapon Tweaks ({})".format(", ".join(parts)))
 
