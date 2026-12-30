@@ -40,7 +40,8 @@ def read_cfgs(dirname):
 
     filepath = "{}/{}".format(dirname, filename)
 
-    with open(filepath, "r") as f:
+    # surrogateescape keeps any bytes that aren't valid UTF-8 intact, so they can be written back unchanged
+    with open(filepath, "r", encoding="utf-8", errors="surrogateescape") as f:
       lines = f.readlines()
 
       res += [{
@@ -94,7 +95,7 @@ def write_cfg(lines, cfg_path, xhair):
   with open(xhair_path, 'w') as f:
     f.close()
 
-  with open(xhair_path, 'a') as f:
+  with open(xhair_path, 'a', encoding="utf-8", errors="surrogateescape") as f:
     f.write("".join(lines).rstrip("\n"))
 
 def initialize_local_storage():

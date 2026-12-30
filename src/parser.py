@@ -1,5 +1,6 @@
 import re
 import string
+import unicodedata
 from collections import OrderedDict
 from sysconfig import parse_config_h
 from constants.regex import RE_BRACKET_OPEN, RE_BRACKET_CLOSE, RE_DATA, RE_COMMENT, RE_HEADER, RE_INLINE_COMMENT
@@ -64,7 +65,8 @@ class CfgParser:
 
     while it < len(cfg):
 
-        ln = ''.join([str(char) for char in cfg[it] if char in string.printable])
+        # Ignore invisible characters (e.g. a byte order mark), but keep accents and non-English letters
+        ln = ''.join([char for char in cfg[it] if char in string.printable or unicodedata.category(char)[0] != 'C'])
 
         data_match = re.search(RE_DATA, ln)
         cmt_match = re.search(RE_COMMENT, ln)
@@ -77,6 +79,8 @@ class CfgParser:
 
         # Insert comment into map with special #comment_0 key format
         if cmt_match:
+            # Take the text from the original line so that nothing in the comment is lost
+            cmt_match = re.search(RE_COMMENT, raw_cfg[it]) or cmt_match
             data_map["#comment_{}".format(cmts)] = cmt_match.group(1).strip()
             cmts += 1
 

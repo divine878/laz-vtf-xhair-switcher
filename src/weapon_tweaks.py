@@ -24,12 +24,12 @@ RE_WEAPON_FILE = re.compile(r'^tf_weapon_[a-zA-Z_]+\.txt$')
 
 def _read_lines(path):
   # newline='' preserves each file's original line endings (\r\n) exactly, untouched
-  with open(path, "r", encoding="utf-8", errors="replace", newline='') as f:
+  with open(path, "r", encoding="utf-8", errors="surrogateescape", newline='') as f:
     return f.readlines()
 
 
 def _write_lines(path, lines):
-  with open(path, "w", encoding="utf-8", newline='') as f:
+  with open(path, "w", encoding="utf-8", errors="surrogateescape", newline='') as f:
     f.writelines(lines)
 
 
