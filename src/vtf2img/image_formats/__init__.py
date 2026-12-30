@@ -7,11 +7,12 @@ from .argb8888 import ARGB8888
 from .bgr888 import BGR888
 from .bgra8888 import BGRA8888
 from .dxt1 import DXT1
+from .dxt3 import DXT3
 from .dxt5 import DXT5
 from .rgb888 import RGB888
 from .rgba8888 import RGBA8888
 
-available_formats = [ABGR8888, ARGB8888, BGR888, BGRA8888, DXT1, DXT5, RGB888, RGBA8888]
+available_formats = [ABGR8888, ARGB8888, BGR888, BGRA8888, DXT1, DXT3, DXT5, RGB888, RGBA8888]
 
 
 def get_parser(image_format: int) -> Type[AbstractFormat]:
