@@ -6,6 +6,13 @@ from sysconfig import parse_config_h
 from constants.regex import RE_BRACKET_OPEN, RE_BRACKET_CLOSE, RE_DATA, RE_COMMENT, RE_HEADER, RE_INLINE_COMMENT
 from constants.constants import REQUIRED_CFG
 
+# The names the app relies on (see REQUIRED_CFG), keyed by their plain lowercase form
+CANONICAL_KEYS = { name.strip("\"").lower(): name for path in REQUIRED_CFG for name in path.split(".") }
+
+def canonical_key(key):
+  """ Scripts from other tools may quote or capitalize names differently, e.g. "SoundData" instead of SoundData """
+  return CANONICAL_KEYS.get(key.strip("\"").lower(), key)
+
 def get_header_sub_index(cfg, header_match, index):
   if (index >= len(cfg) - 2 or not header_match):
     return -1
@@ -87,7 +94,8 @@ class CfgParser:
         # Found a nested map structure, recurse and increment "it" past the sub map
         elif header_sub_index > -1:
             # hack to ensure that "fWeaponData" or similar is still matched as a header
-            header = "WeaponData" if "WeaponData" in header_match.group(1) else header_match.group(1)
+            header = header_match.group(1)
+            header = "WeaponData" if "weapondata" in header.lower() else canonical_key(header)
             sub_start = it + header_sub_index
             sub_len = len(get_submap(cfg, sub_start))
 
@@ -98,7 +106,7 @@ class CfgParser:
         # Insert data into map
         elif data_match:
             value = data_match.group(2) if data_match.group(2) is not None else data_match.group(3)
-            inline_key = data_match.group(1).strip("\"")
+            inline_key = canonical_key(data_match.group(1).strip("\""))
             data_map[inline_key] = value
 
         elif re.search(RE_BRACKET_OPEN, ln):
