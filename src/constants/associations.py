@@ -254,8 +254,7 @@ weapon_associations = {
 			"Pyro's Shotgun",
 			"The Reserve Shooter",
 			"Panic Attack",
-			"Thermal Thruster",
-			"Gas Passer"
+			"Thermal Thruster"
 		]
 	},
 	"tf_weapon_flaregun": {
@@ -724,7 +723,7 @@ weapon_associations = {
 		]
 	},
 
-	#SPY
+	# SPY
 	"tf_weapon_revolver": {
 		"code": "tf_weapon_revolver",
 		"class": "Spy",
@@ -771,7 +770,7 @@ weapon_associations = {
 		]
 	},
 
-	#MISC
+	# MISC
 	"tf_weapon_katana": {
 		"code": "tf_weapon_katana",
 		"class": "Misc",
@@ -815,7 +814,7 @@ weapon_associations = {
 		"display": "Spellbooks",
 		"all": [
 			"Fancy Spellbook",
-			"Fireproof Secrey Diary",
+			"Fireproof Secret Diary",
 			"Spellbook Magazine"
 		]
 	},
