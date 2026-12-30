@@ -26,15 +26,15 @@ class Selector(QVBoxLayout):
     self.bulk_combo.addItems(BULK_APPLY_OPTIONS.keys())
     self.bulk_combo.textActivated.connect(self.on_bulk_select)
 
-    self.bulk_button_apply = QPushButton('bulk apply')
+    self.bulk_button_apply = QPushButton('Bulk Apply')
     self.bulk_button_apply.setEnabled(False)
     self.bulk_button_apply.clicked.connect(self.bulk_apply)
 
-    self.bulk_button_save = QPushButton('save group')
+    self.bulk_button_save = QPushButton('Save Group')
     self.bulk_button_save.setEnabled(False)
     self.bulk_button_save.clicked.connect(self.save_bulk_group)
 
-    self.bulk_button_delete = QPushButton('delete group')
+    self.bulk_button_delete = QPushButton('Delete Group')
     self.bulk_button_delete.setEnabled(False)
     self.bulk_button_delete.clicked.connect(self.delete_bulk_group)
 

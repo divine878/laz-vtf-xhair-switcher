@@ -36,7 +36,7 @@ class RepairDialog(QDialog):
       self.button_box.setStandardButtons(QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.Ok)
       self.button_box.button(QDialogButtonBox.StandardButton.Cancel).clicked.connect(self.reject)
 
-      self.repair_button = QPushButton("Repair all")
+      self.repair_button = QPushButton("Repair All")
       self.button_box.addButton(self.repair_button, QDialogButtonBox.ButtonRole.AcceptRole)
       self.repair_button.clicked.connect(lambda : self.done(2))
 
