@@ -53,6 +53,16 @@ class DXT1(AbstractFormat):
                 ci >>= 2
         return decoded
 
+    def decode_dxt_transparent(self, x, y, c0, c1, ci, decoded):
+        """ Blocks that have one color between the two stored ones, and one that's fully transparent """
+        a, b = self.rgb565_to_rgb888(c0), self.rgb565_to_rgb888(c1)
+        colors = [(*a, 0xFF), (*b, 0xFF), (*((i + j) // 2 for i, j in zip(a, b)), 0xFF), (0, 0, 0, 0)]
+
+        for y0 in range(4):
+            for x0 in range(4):
+                decoded[y + y0][4 * (x + x0):4 * (x + x0) + 4] = colors[ci & 3]
+                ci >>= 2
+
     def _convert_to_rgba(self):
         decoded = [[0xFF] * 4 * self.header.width for _ in range(self.header.height)]
         for y in range(0, self.header.height, 4):
@@ -65,10 +75,13 @@ class DXT1(AbstractFormat):
                 for i in range(0, 25, 8):
                     ci |= self.buffer.read_uint8() << i
 
-                self.decode_dxt_colors(x, y, c0, c1, ci, decoded)
-
-                for y0 in range(4):
-                    for x0 in range(4):
-                        decoded[y + y0][4 * x + 4 * x0 + 3] = 0xFF
+                if c0 > c1:
+                    self.decode_dxt_colors(x, y, c0, c1, ci, decoded)
+                else:
+                    self.decode_dxt_transparent(x, y, c0, c1, ci, decoded)
 
         return list(itertools.chain(*decoded))
+
+
+class DXT1OneBitAlpha(DXT1):
+    id = 20
