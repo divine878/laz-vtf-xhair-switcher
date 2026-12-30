@@ -32,7 +32,8 @@ class Header:
         if signature != b"VTF\0":
             raise TypeError("Invalid VTF file")
 
-        if version_major != 7 or version_minor < 2:
+        # 7.0 and 7.1 have the same layout as 7.2 for everything read here
+        if version_major != 7:
             raise TypeError("Incompatible VTF version")
 
         self.version = f"{version_major}.{version_minor}"

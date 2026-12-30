@@ -146,7 +146,11 @@ class CrosshairApp(QApplication):
     self.xhairs = get_xhairs("{}/materials/vgui/replay/thumbnails".format(self.options.cfg_path))
     initialize_local_storage()
     self.parse_cfgs()
-    self.controls.generate_previews(self.xhairs)
+    failed_previews = self.controls.generate_previews(self.xhairs)
+
+    if failed_previews:
+      self.add_log("Couldn't create a preview for {}".format(ITALIC_TAG).format(", ".join(failed_previews)))
+
     self.controls.selector.combo.clear()
     self.controls.selector.combo.addItems([x["name"] for x in self.xhairs])
     self.populate_table()
@@ -222,9 +226,15 @@ class CrosshairApp(QApplication):
 
     for entry in self.entries:
       label = entry["name"]
-      parsed = self.parser.parse_cfg(entry["contents"])
 
-      if self.parser.validate_cfg(parsed):
+      # A script that's too broken to read counts as invalid, so it can still be repaired
+      try:
+        parsed = self.parser.parse_cfg(entry["contents"])
+        valid = self.parser.validate_cfg(parsed)
+      except Exception:
+        valid = False
+
+      if valid:
         self.parser.cfgs[label] = parsed
       else:
         self.parser.invalid_scripts.append(label)

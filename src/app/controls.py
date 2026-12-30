@@ -41,7 +41,8 @@ class Controls(QGridLayout):
     self.setRowStretch(0, 1)
 
   def generate_previews(self, xhairs):
-    """ Convert VTFs to PNGs and display loading dialog """
+    """ Convert VTFs to PNGs and display loading dialog. Returns the names of any that couldn't be read """
+    failed = []
     progress = QProgressDialog("Generating Preview Images...", "Cancel", 0, 100, get_app().window)
     progress.setWindowModality(Qt.WindowModality.WindowModal)
     progress.setAutoClose(True)
@@ -71,15 +72,23 @@ class Controls(QGridLayout):
       image_path = os.path.join(DATA_DIR, "previews", "{}.png".format(xhair_name))
       gen = partial(gen_preview, xhair_path, xhair_name, image_path)
 
-      if os.path.exists(image_path):
-        with open(xhair_path, "rb") as f:
-          cur_hash = hashlib.md5(f.read()).hexdigest()
+      # One bad or unsupported file shouldn't stop the app from opening
+      try:
+        if os.path.exists(image_path):
+          with open(xhair_path, "rb") as f:
+            cur_hash = hashlib.md5(f.read()).hexdigest()
 
-          if xhair_name not in hashes or cur_hash != hashes[xhair_name]:
-            gen()
-      else:
-        gen()
+            if xhair_name not in hashes or cur_hash != hashes[xhair_name]:
+              gen()
+        else:
+          gen()
+      except Exception:
+        failed.append(xhair_name)
+        hashes.pop(xhair_name, None)
 
+        # Don't leave another crosshair's old preview behind under this name
+        if os.path.exists(image_path):
+          os.remove(image_path)
 
       progress.setValue(floor(i / len(xhairs) * 100))
 
@@ -91,6 +100,8 @@ class Controls(QGridLayout):
       pickle.dump(hashes, f)
 
     progress.setValue(100)
+
+    return failed
 
   def update_xhair_preview(self, xhairs):
     """ Change the crosshair preview image """
