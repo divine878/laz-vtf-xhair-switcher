@@ -13,10 +13,10 @@ from .dxt5 import DXT5
 from .packed16 import BGR565, BGRA4444, BGRA5551, BGRX5551, RGB565
 from .rgb888 import RGB888
 from .rgba8888 import RGBA8888
-from .single_channel import I8, IA88, P8
+from .single_channel import I8, IA88
 
 available_formats = [
-    RGBA8888, ABGR8888, RGB888, BGR888, RGB565, I8, IA88, P8, ARGB8888, BGRA8888, DXT1, DXT3, DXT5, BGRX8888,
+    RGBA8888, ABGR8888, RGB888, BGR888, RGB565, I8, IA88, ARGB8888, BGRA8888, DXT1, DXT3, DXT5, BGRX8888,
     BGR565, BGRX5551, BGRA4444, DXT1OneBitAlpha, BGRA5551
 ]
 

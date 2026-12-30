@@ -24,12 +24,3 @@ class IA88(PixelFormat):
     @staticmethod
     def _pixel_to_rgba(pixel):
         return pixel[0], pixel[0], pixel[0], pixel[1]
-
-
-class P8(I8):
-    """
-    Each pixel is an index into a list of colors, but VTF files don't include that list.
-    The real colors can't be known, so the index is shown as grayscale
-    """
-
-    id = 7
