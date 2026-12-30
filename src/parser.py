@@ -54,8 +54,10 @@ class CfgParser:
     if len(cfg) == 0:
         return {}
 
-    # Drop comments that follow a setting on the same line, otherwise the whole line would be skipped
-    cfg = [re.sub(RE_INLINE_COMMENT, r'\1', ln) for ln in cfg]
+    # Set aside comments that follow something else on the same line. They're stored under "#inline_<key>"
+    # so that reconstruct_cfg can put them back on the line they came from
+    raw_cfg = cfg
+    cfg = [re.sub(RE_INLINE_COMMENT, r'\1', ln) for ln in raw_cfg]
 
     it = 0
     cmts = 0
@@ -69,6 +71,10 @@ class CfgParser:
         header_match = re.search(RE_HEADER, ln)
         header_sub_index = get_header_sub_index(cfg, header_match, it)
 
+        inline_match = re.search(RE_INLINE_COMMENT, raw_cfg[it])
+        inline_cmt = inline_match.group(2).strip() if inline_match else ""
+        inline_key = None
+
         # Insert comment into map with special #comment_0 key format
         if cmt_match:
             data_map["#comment_{}".format(cmts)] = cmt_match.group(1).strip()
@@ -78,15 +84,27 @@ class CfgParser:
         elif header_sub_index > -1:
             # hack to ensure that "fWeaponData" or similar is still matched as a header
             header = "WeaponData" if "WeaponData" in header_match.group(1) else header_match.group(1)
-            submap = get_submap(cfg, it + header_sub_index)
+            sub_start = it + header_sub_index
+            sub_len = len(get_submap(cfg, sub_start))
 
-            data_map[header] = self.parse_cfg(submap)
-            it += len(submap)
+            data_map[header] = self.parse_cfg(raw_cfg[sub_start:sub_start + sub_len])
+            it += sub_len
+            inline_key = header
 
         # Insert data into map
         elif data_match:
             value = data_match.group(2) if data_match.group(2) is not None else data_match.group(3)
-            data_map[data_match.group(1).strip("\"")] = value
+            inline_key = data_match.group(1).strip("\"")
+            data_map[inline_key] = value
+
+        elif re.search(RE_BRACKET_OPEN, ln):
+            inline_key = "{"
+
+        elif re.search(RE_BRACKET_CLOSE, ln):
+            inline_key = "}"
+
+        if inline_key and inline_cmt:
+            data_map["#inline_{}".format(inline_key)] = inline_cmt
 
         it += 1
 
@@ -95,22 +113,30 @@ class CfgParser:
   def reconstruct_cfg(self, data_map, indent=0):
     lines = []
 
+    # Comment that was on the same line as the given key or bracket, if there was one
+    def inline(source, key):
+        cmt = source.get("#inline_{}".format(key))
+        return "\t// {}".format(cmt) if cmt else ""
+
     for key, value in data_map.items():
+        if key.startswith('#inline_'):
+            continue
+
         # Recursion for sub maps
         if type(value) is OrderedDict:
             tab = '\t'*indent
-            lines.append(tab + key + "\n")
-            lines.append(tab + "{\n")
+            lines.append(tab + key + inline(data_map, key) + "\n")
+            lines.append(tab + "{" + inline(value, "{") + "\n")
 
             lines = lines + self.reconstruct_cfg(value, indent+1)
-            lines.append(tab + "}\n")
+            lines.append(tab + "}" + inline(value, "}") + "\n")
         elif type(value) is str:
             # If the key/value pair indicates a comment, insert a newline and then the comment
             if key.startswith('#comment'):
                 lines.append("{}// {}\n".format('\t'*indent, value.strip()))
             # Else insert the data in the correct format
             else:
-                lines.append("{}\"{}\"\t\"{}\"\n".format('\t'*indent, key, value))
+                lines.append("{}\"{}\"\t\"{}\"{}\n".format('\t'*indent, key, value, inline(data_map, key)))
 
     return lines
 

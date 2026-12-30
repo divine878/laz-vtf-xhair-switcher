@@ -6,4 +6,4 @@ RE_BRACKET_CLOSE = r'^\s*}\s*$'
 RE_COMMENT = r'^\s*\/\/(.+)$'
 
 # A // comment that follows something else on the same line (not a standalone comment line)
-RE_INLINE_COMMENT = r'^(?=\s*[^\s/])((?:"[^"]*"|[^"])*?)(?<=[\s"{}])//.*$'
+RE_INLINE_COMMENT = r'^(?=\s*[^\s/])((?:"[^"]*"|[^"])*?)(?<=[\s"{}])//(.*)$'
