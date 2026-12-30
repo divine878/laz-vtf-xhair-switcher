@@ -95,8 +95,7 @@ def write_cfg(lines, cfg_path, xhair):
     f.close()
 
   with open(xhair_path, 'a') as f:
-    for line in lines:
-      f.write(line)
+    f.write("".join(lines).rstrip("\n"))
 
 def initialize_local_storage():
     # Initialize local storage directory
