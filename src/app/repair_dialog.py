@@ -75,6 +75,6 @@ class RepairDialog(QDialog):
 
 
     self.setLayout(self.main_layout)
-    self.setWindowTitle("Repair scripts")
+    self.setWindowTitle("Repair Scripts")
 
     self.button_box.button(QDialogButtonBox.StandardButton.Ok).clicked.connect(self.accept)

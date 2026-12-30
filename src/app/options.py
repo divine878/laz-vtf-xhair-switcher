@@ -17,7 +17,7 @@ class Options(QVBoxLayout):
     self.backup_chkbox.setChecked(initial_options.backup_scripts)
     self.backup_chkbox.clicked.connect(lambda val : get_app().OptionSignal.emit("backup_scripts", val))
 
-    self.invalid_scripts_button = QPushButton("Repair scripts")
+    self.invalid_scripts_button = QPushButton("Repair Scripts")
     self.invalid_scripts_button.clicked.connect(lambda : get_app().RepairScriptsSignal.emit())
 
     self.addWidget(self.display_type_chkbox, 0, Qt.AlignmentFlag.AlignTop)
