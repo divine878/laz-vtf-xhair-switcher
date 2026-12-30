@@ -19,7 +19,7 @@ WeaponData
 	"clip_size"				"-1"
 	"default_clip"			"2"
 
-	// Buckets.	
+	// Buckets.
 	"bucket"				"1"
 	"bucket_position"		"0"
 

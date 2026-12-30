@@ -19,7 +19,7 @@ WeaponData
 	"secondary_ammo"		"None"
 	"clip_size"			"-1"
 
-	// Buckets.	
+	// Buckets.
 	"bucket"			"2"
 	"bucket_position"		"0"
 
@@ -35,7 +35,7 @@ WeaponData
 		"melee_hit"		"Weapon_Wrench.HitFlesh"
 		"melee_hit_world"	"Weapon_Wrench.HitWorld"
 		"burst"			"Weapon_Wrench.MissCrit"
-		
+
 		"special1"		"Weapon_Wrench.HitBuilding_Success"
 		"special2"		"Weapon_Wrench.HitBuilding_Failure"
 	}

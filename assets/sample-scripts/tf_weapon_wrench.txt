@@ -19,7 +19,7 @@ WeaponData
 	"secondary_ammo"		"None"
 	"clip_size"			"-1"
 
-	// Buckets.	
+	// Buckets.
 	"bucket"			"2"
 	"bucket_position"		"0"
 

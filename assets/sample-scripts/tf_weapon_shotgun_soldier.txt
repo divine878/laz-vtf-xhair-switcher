@@ -38,7 +38,7 @@ WeaponData
 
 	// Muzzleflash
 	"MuzzleFlashParticleEffect" "muzzle_shotgun"
-	
+
 	// Sounds.
 	// Max of 16 per category (ie. max 16 "single_shot" sounds).
 	SoundData

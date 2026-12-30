@@ -7,7 +7,7 @@ WeaponData
 	"HasTeamSkins_Viewmodel" "1"
 	"DontDrop" "1"
 
-	autoswitchto 0
+	"autoswitchto" "0"
 
 	"Damage"			"60"
 	"TimeFireDelay"			"0.8"
@@ -18,8 +18,8 @@ WeaponData
 	"bucket" "0"
 	"bucket_position" "1"
 
-	viewmodel models/passtime/ball/passtime_ball.mdl
-	playermodel models/passtime/ball/passtime_ball.mdl
+	"viewmodel" "models/passtime/ball/passtime_ball.mdl"
+	"playermodel" "models/passtime/ball/passtime_ball.mdl"
 	"anim_prefix"		"ball"
 
 	// Max of 16 per category (ie. max 16 "single_shot" sounds).

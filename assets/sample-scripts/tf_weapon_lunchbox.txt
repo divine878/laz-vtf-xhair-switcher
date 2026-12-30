@@ -15,7 +15,7 @@ WeaponData
 	"primary_ammo"			"TF_AMMO_GRENADES1"
 	"secondary_ammo"		"None"
 
-	// Buckets.	
+	// Buckets.
 	"bucket"			"1"
 	"bucket_position"		"0"
 

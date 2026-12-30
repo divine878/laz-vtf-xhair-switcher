@@ -44,7 +44,7 @@ WeaponData
 	SoundData
 	{
 		"reload"			"Weapon_Pistol.WorldReload"
-		"empty"			"Weapon_Pistol.ClipEmpty"	
+		"empty"			"Weapon_Pistol.ClipEmpty"
 		"single_shot"		"Weapon_Pistol.Single"
 		"burst"			"Weapon_Pistol.SingleCrit"
 	}

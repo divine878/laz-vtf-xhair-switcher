@@ -25,8 +25,8 @@ WeaponData
 	// Ammo & Clip.
 	"primary_ammo"		"TF_AMMO_SECONDARY"
 	"secondary_ammo"	"None"
-	"clip_size"		12
-	"default_clip"		12
+	"clip_size"		"12"
+	"default_clip"		"12"
 
 	// Buckets.
 	"bucket"		"1"

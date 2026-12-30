@@ -7,7 +7,7 @@ WeaponData
 	"weight"			"1"
 	"WeaponType"		"melee"
 	"ITEM_FLAG_NOITEMPICKUP" 	"1"
-	
+
 	// Attributes TF.
 	"Damage"			"65"
 	"TimeFireDelay"			"0.8"
@@ -18,7 +18,7 @@ WeaponData
 	"primary_ammo"			"None"
 	"secondary_ammo"		"None"
 
-	// Buckets.	
+	// Buckets.
 	"bucket"			"2"
 	"bucket_position"		"0"
 
