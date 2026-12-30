@@ -36,7 +36,7 @@ class RepairDialog(QDialog):
       self.main_layout.addWidget(self.build_section(
         "Broken Scripts ({})".format(len(broken)),
         "Replaces the whole script and resets its crosshair",
-        "No broken scripts found", "Repair All", broken, self.broken_chkboxes
+        "No broken scripts found", "Add All", broken, self.broken_chkboxes
       ))
       self.main_layout.addWidget(self.build_section(
         "Missing Scripts ({})".format(len(missing)),
