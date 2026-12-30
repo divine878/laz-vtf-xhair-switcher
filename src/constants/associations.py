@@ -754,17 +754,9 @@ weapon_associations = {
     "code": "tf_weapon_builder",
 		"class": "Spy",
 		"slot": 2,
-		"display": "Stock Sapper",
+		"display": "Sappers",
 		"all": [
-			"Sapper"
-		]
-	},
-	"tf_weapon_sapper": {
-    "code": "tf_weapon_sapper",
-		"class": "Spy",
-		"slot": 2,
-		"display": "Alternate Sappers",
-		"all": [
+			"Sapper",
 			"The Red-Tape Recorder",
 			"The Ap-Sap",
 			"The Snack Attack"
