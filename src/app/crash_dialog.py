@@ -64,6 +64,13 @@ def on_crash(exc_type, exc, tb):
   try:
     app = QApplication.instance() or QApplication([])
     app.restoreOverrideCursor()
+
+    # Windows like the preview progress would stay open on top of this one, stuck
+    for window in app.topLevelWidgets():
+      if isinstance(window, QDialog):
+        window.blockSignals(True)
+        window.hide()
+
     CrashDialog(get_crash_text(exc_type, exc, tb)).exec()
   finally:
     os._exit(1)
