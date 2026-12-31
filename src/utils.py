@@ -118,6 +118,14 @@ def write_cfg(lines, cfg_path, xhair):
   with open(xhair_path, 'a', encoding="utf-8", errors="surrogateescape") as f:
     f.write("".join(lines).rstrip("\n"))
 
+def is_cfg_changed(lines, cfg_path, xhair):
+  """ Whether write_cfg would change what's in the file """
+  try:
+    with open(os.path.join(cfg_path, "scripts", "{}.txt".format(xhair)), "r", encoding="utf-8", errors="surrogateescape") as f:
+      return f.read() != "".join(lines).rstrip("\n")
+  except OSError:
+    return True
+
 def initialize_local_storage():
     # Initialize local storage directory
     if not os.path.isdir(DATA_DIR):

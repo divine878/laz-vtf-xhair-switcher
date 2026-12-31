@@ -15,8 +15,8 @@ EXPLOSION_LABELS = {
 
 class WeaponTweaksDialog(QDialog):
   @staticmethod
-  def show_dialog(parent, sample_dir, scripts_dir):
-    instance = WeaponTweaksDialog(parent, sample_dir, scripts_dir)
+  def show_dialog(parent, sample_dir, scripts_dir, backup=None):
+    instance = WeaponTweaksDialog(parent, sample_dir, scripts_dir, backup)
     value = instance.exec()
 
     if value == QDialog.DialogCode.Accepted:
@@ -24,11 +24,12 @@ class WeaponTweaksDialog(QDialog):
 
     return None
 
-  def __init__(self, parent, sample_dir, scripts_dir):
+  def __init__(self, parent, sample_dir, scripts_dir, backup=None):
     super().__init__(parent)
 
     self.sample_dir = sample_dir
     self.scripts_dir = scripts_dir
+    self.backup = backup
     self.result_summary = None
 
     self.setWindowTitle("Weapon Tweaks")
@@ -123,13 +124,13 @@ class WeaponTweaksDialog(QDialog):
     values = {key: self.explosion_inputs[key].text().strip() for key in self.edited_explosions}
     before = snapshot_weapon_files(self.scripts_dir)
     failed = []
-    explosion_files = apply_explosion_effects(self.scripts_dir, values, failed)
+    explosion_files = apply_explosion_effects(self.scripts_dir, values, failed, self.backup)
 
     muzzle_enabled = self.muzzle_button.isChecked()
-    muzzle_files = set_muzzleflash_enabled(self.scripts_dir, muzzle_enabled, [MUZZLEFLASH_KEY], self.sample_dir, failed)
+    muzzle_files = set_muzzleflash_enabled(self.scripts_dir, muzzle_enabled, [MUZZLEFLASH_KEY], self.sample_dir, failed, self.backup)
 
     brass_enabled = self.brass_button.isChecked()
-    brass_files = set_muzzleflash_enabled(self.scripts_dir, brass_enabled, [BRASS_KEY], self.sample_dir, failed)
+    brass_files = set_muzzleflash_enabled(self.scripts_dir, brass_enabled, [BRASS_KEY], self.sample_dir, failed, self.backup)
 
     # Keep only the files that actually changed, so undo/redo can put them back
     after = snapshot_weapon_files(self.scripts_dir)

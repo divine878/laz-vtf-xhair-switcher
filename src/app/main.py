@@ -18,7 +18,7 @@ from constants.constants import DATA_FILE_PATH, ASSET_ICON_APP, ASSET_SAMPLE_SCR
 from utils import get_association
 
 from utils import change_xhair_in_cfg, prepare_entries, gen_hash, \
-  get_xhair_from_cfg, get_xhairs, write_cfg, format_path_by_os, \
+  get_xhair_from_cfg, get_xhairs, write_cfg, is_cfg_changed, format_path_by_os, \
   resource_path, initialize_local_storage, get_unsupported_xhairs
 from parser import CfgParser
 
@@ -117,6 +117,8 @@ class CrosshairApp(QApplication):
     self.logs = []
 
     self.backup_hash = gen_hash()
+    self.new_backups = []
+    self.failed_backups = []
 
     self.options = CrosshairAppOptions()
     self.retrieve_options()
@@ -224,6 +226,10 @@ class CrosshairApp(QApplication):
     change_xhair_in_cfg(cfg, xhair, xhair_path)
     lines = self.parser.reconstruct_cfg(cfg)
 
+    # Applying the crosshair that's already there doesn't change anything, so it doesn't need a backup
+    if is_cfg_changed(lines, self.options.cfg_path, weapon) and not self.backup_script("{}.txt".format(weapon)):
+      return False
+
     try:
       write_cfg(lines, self.options.cfg_path, weapon)
     except OSError:
@@ -329,35 +335,45 @@ class CrosshairApp(QApplication):
     self.logs.add_log(log)
 
 
-  def backup_scripts(self):
+  def backup_script(self, filename):
+    """ Copy a script into the backup folder before it's changed, if the option is on. Every script is only
+    copied the first time, so the backup keeps what it was like when the app was opened.
+    Returns False if it couldn't be backed up, so that it can be left alone """
     scripts_path = os.path.join(self.options.cfg_path, "scripts")
     backup_path = os.path.join(scripts_path, "backup_{}".format(self.backup_hash))
+    script = os.path.join(scripts_path, filename)
+    backup = os.path.join(backup_path, filename)
 
-    if os.path.isdir(backup_path):
-      return
+    if not self.options.backup_scripts or not os.path.exists(script) or os.path.exists(backup):
+      return True
 
     try:
-      os.mkdir(backup_path)
+      if not os.path.isdir(backup_path):
+        os.mkdir(backup_path)
+
+      # Copied under another name first, so that a half finished copy is never mistaken for a backup
+      shutil.copyfile(script, backup + ".tmp")
+      os.replace(backup + ".tmp", backup)
     except OSError:
-      self.add_log("Couldn't back up your scripts. Check that the scripts folder exists and isn't read-only")
-      return
+      self.failed_backups.append(filename)
+      return False
 
-    failed = []
-    files = [f for f in os.listdir(scripts_path) if os.path.isfile(os.path.join(scripts_path, f))]
+    self.new_backups.append(filename)
+    return True
 
-    for file in files:
-      if not re.search(RE_WEAPON, file):
-          continue
+  def log_saved(self, failed):
+    """ Tell the user what was backed up, and which scripts couldn't be backed up or saved """
+    if self.new_backups:
+      backup_path = os.path.join(self.options.cfg_path, "scripts", "backup_{}".format(self.backup_hash))
+      self.add_log("Backed up {} to folder {}".format(ITALIC_TAG, ITALIC_TAG).format(", ".join(self.new_backups), format_path_by_os(backup_path)))
 
-      try:
-        shutil.copyfile("{}/{}".format(scripts_path, file), "{}/{}".format(backup_path, file))
-      except OSError:
-        failed.append(file)
-        continue
+    if self.failed_backups:
+      self.add_log("Not changed because they couldn't be backed up: {}".format(ITALIC_TAG).format(", ".join(self.failed_backups)))
 
-      self.add_log("Backed up {} to folder {}".format(ITALIC_TAG, ITALIC_TAG).format(file, format_path_by_os(backup_path)))
+    self.log_failed("save", [x for x in failed if x not in self.failed_backups and "{}.txt".format(x) not in self.failed_backups])
 
-    self.log_failed("back up", failed)
+    self.new_backups = []
+    self.failed_backups = []
 
   def get_missing_scripts(self):
     """ Weapons the app knows about that have no script in the crosshair folder """
@@ -388,6 +404,10 @@ class CrosshairApp(QApplication):
       if not os.path.exists(sample_path) or (os.path.exists(scripts_path) and not overwrite):
         continue
 
+      if not self.backup_script("{}.txt".format(weapon)):
+        failed.append(weapon)
+        continue
+
       try:
         shutil.copyfile(sample_path, scripts_path)
       except OSError:
@@ -396,7 +416,7 @@ class CrosshairApp(QApplication):
 
       copied.append(weapon)
 
-    self.log_failed("save", failed)
+    self.log_saved(failed)
 
     return copied
 
@@ -423,12 +443,12 @@ class CrosshairApp(QApplication):
     sample_dir = resource_path(ASSET_SAMPLE_SCRIPTS)
     scripts_dir = os.path.join(self.options.cfg_path, "scripts")
 
-    result = WeaponTweaksDialog.show_dialog(self.wid, sample_dir, scripts_dir)
+    result = WeaponTweaksDialog.show_dialog(self.wid, sample_dir, scripts_dir, self.backup_script)
 
     if not result:
       return
 
-    self.log_failed("save", result["failed_files"])
+    self.log_saved(result["failed_files"])
 
     if result["explosion_files"]:
       values_str = ", ".join("{}={}".format(k, v) for k, v in result["explosion_values"].items())
@@ -539,7 +559,7 @@ class CrosshairApp(QApplication):
             modify(wep)
 
     log = ""
-    self.log_failed("save", failed)
+    self.log_saved(failed)
 
     if len(changed) > 0:
       if len(changed) == len(self.parser.cfgs):
@@ -548,9 +568,6 @@ class CrosshairApp(QApplication):
         log = "Changed {} to {}".format(ITALIC_TAG, BOLD_TAG).format(", ".join([x[0] for x in changed]), new_xhair)
 
       self.add_log(log)
-      if self.options.backup_scripts:
-        self.backup_scripts()
-
       self.options.history.add_item([x[0] for x in changed], [x[1] for x in changed], [new_xhair] * len(changed), log)
       self.populate_table()
 
@@ -578,8 +595,8 @@ class CrosshairApp(QApplication):
     if item.get("type") == "files":
       scripts_dir = os.path.join(self.options.cfg_path, "scripts")
       files = item["before" if undo else "after"]
-      failed = restore_weapon_files(scripts_dir, files)
-      self.log_failed("save", failed)
+      failed = restore_weapon_files(scripts_dir, files, self.backup_script)
+      self.log_saved(failed)
 
       if failed and len(failed) == len(files):
         self.cancel_undo_redo(undo)
@@ -605,7 +622,7 @@ class CrosshairApp(QApplication):
       if not self.modify_weapon(weapon, xhair):
         failed.append(weapon)
 
-    self.log_failed("save", failed)
+    self.log_saved(failed)
 
     if failed and len(failed) == len(weapons_list):
       self.cancel_undo_redo(undo)
