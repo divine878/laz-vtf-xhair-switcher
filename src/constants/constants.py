@@ -16,6 +16,9 @@ XHAIR_PREVIEW_BG = '#aaa'
 # Newest VTF version that TF2 can load
 MAX_VTF_VERSION = (7, 4)
 
+# The lines of a script's crosshair section that change when a crosshair is applied
+CROSSHAIR_KEYS = ("file", "x", "y", "width", "height")
+
 # Image format IDs used in VTF files
 DXT_FORMATS = (13, 14, 15)
 DXT1_ONE_BIT_ALPHA_FORMAT = 20

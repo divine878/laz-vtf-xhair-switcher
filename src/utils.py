@@ -6,7 +6,7 @@ import sys
 
 from PyQt6.QtWidgets import QApplication
 
-from constants.constants import FOLDER_PATH, DATA_DIR, MAX_VTF_VERSION, DXT_FORMATS, DXT1_ONE_BIT_ALPHA_FORMAT
+from constants.constants import FOLDER_PATH, DATA_DIR, MAX_VTF_VERSION, DXT_FORMATS, DXT1_ONE_BIT_ALPHA_FORMAT, CROSSHAIR_KEYS
 from constants.regex import RE_WEAPON
 from constants.associations import weapon_associations, reverse_associations
 
@@ -118,6 +118,21 @@ def change_xhair_in_cfg(cfg, xhair, xhair_path=None):
       crosshair["y"] = "0"
       crosshair["width"] = str(width)
       crosshair["height"] = str(height)
+
+def get_crosshair_values(cfg):
+  """ Everything about a script's crosshair that applying another one would change """
+  crosshair = cfg["WeaponData"]["TextureData"]["\"crosshair\""]
+  return {key: crosshair[key] for key in CROSSHAIR_KEYS if key in crosshair}
+
+def set_crosshair_values(cfg, values):
+  """ Put back what get_crosshair_values returned """
+  crosshair = cfg["WeaponData"]["TextureData"]["\"crosshair\""]
+
+  for key in CROSSHAIR_KEYS:
+    if key in values:
+      crosshair[key] = values[key]
+    else:
+      crosshair.pop(key, None)
 
 def write_cfg(lines, cfg_path, xhair):
   xhair_path = os.path.join(cfg_path, "scripts", "{}.txt".format(xhair))

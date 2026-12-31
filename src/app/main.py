@@ -19,7 +19,8 @@ from utils import get_association
 
 from utils import change_xhair_in_cfg, prepare_entries, gen_hash, \
   get_xhair_from_cfg, get_xhairs, write_cfg, is_cfg_changed, format_path_by_os, \
-  resource_path, initialize_local_storage, get_unsupported_xhairs
+  resource_path, initialize_local_storage, get_unsupported_xhairs, \
+  get_crosshair_values, set_crosshair_values
 from parser import CfgParser
 
 from app.controls import Controls
@@ -48,11 +49,13 @@ class CrosshairHistory:
     self.undo_stack = []
     self.redo_stack = []
 
-  def add_item(self, weapons_list, previous_list, current_list, log="Last action"):
+  def add_item(self, weapons_list, previous_list, current_list, log="Last action", previous_values=None, current_values=None):
     self.undo_stack.append({
       "weapons_list": weapons_list,
       "previous_list": previous_list,
       "current_list": current_list,
+      "previous_values": previous_values,
+      "current_values": current_values,
       "log": log
     })
 
@@ -220,13 +223,19 @@ class CrosshairApp(QApplication):
     self.window.show()
 
 
-  def modify_weapon(self, weapon, xhair):
+  def modify_weapon(self, weapon, xhair, values=None):
     """ Change the crosshair associated with a weapon in the relevant parsed config, then write to file.
+    With values, exactly those are used instead of working them out from the crosshair.
     Returns False if the file couldn't be saved """
     cfg = copy.deepcopy(self.parser.cfgs[weapon])
     xhair_entry = next((x for x in self.xhairs if x["name"] == xhair), None)
     xhair_path = xhair_entry["path"] if xhair_entry else None
-    change_xhair_in_cfg(cfg, xhair, xhair_path)
+
+    if values:
+      set_crosshair_values(cfg, values)
+    else:
+      change_xhair_in_cfg(cfg, xhair, xhair_path)
+
     lines = self.parser.reconstruct_cfg(cfg)
 
     # Applying the crosshair that's already there doesn't change anything, so it doesn't need a backup
@@ -240,6 +249,18 @@ class CrosshairApp(QApplication):
 
     self.parser.cfgs[weapon] = cfg
     return True
+
+  def get_default_values(self, weapon, xhair):
+    """ The crosshair from the weapon's default script, or None if that's not the given one """
+    path = os.path.join(resource_path(ASSET_SAMPLE_SCRIPTS), "{}.txt".format(weapon))
+
+    if not os.path.exists(path):
+      return None
+
+    with open(path, "r", encoding="utf-8", errors="surrogateescape") as f:
+      cfg = self.parser.parse_cfg(f.readlines())
+
+    return get_crosshair_values(cfg) if get_xhair_from_cfg(cfg) == xhair else None
 
   def log_failed(self, action, files):
     """ Tell the user which files couldn't be opened or saved, if there are any """
@@ -519,15 +540,18 @@ class CrosshairApp(QApplication):
     all_weapons = weapon_associations.keys()
 
     def modify(wep):
-      if wep not in self.parser.cfgs:
+      nonlocal changed
+
+      # With several weapons selected, the same one can come up more than once
+      if wep not in self.parser.cfgs or wep in failed or wep in [x[0] for x in changed]:
         return
 
-      nonlocal changed
       previous = get_xhair_from_cfg(self.parser.cfgs[wep])
+      previous_values = get_crosshair_values(self.parser.cfgs[wep])
 
       if self.modify_weapon(wep, new_xhair):
-        changed += [(wep, previous)]
-      elif wep not in failed:
+        changed += [(wep, previous, previous_values, get_crosshair_values(self.parser.cfgs[wep]))]
+      else:
         failed.append(wep)
 
     if action_type in self.options.custom_apply_groups:
@@ -571,7 +595,8 @@ class CrosshairApp(QApplication):
         log = "Changed {} to {}".format(ITALIC_TAG, BOLD_TAG).format(", ".join([x[0] for x in changed]), new_xhair)
 
       self.add_log(log)
-      self.options.history.add_item([x[0] for x in changed], [x[1] for x in changed], [new_xhair] * len(changed), log)
+      self.options.history.add_item([x[0] for x in changed], [x[1] for x in changed], [new_xhair] * len(changed), log,
+        [x[2] for x in changed], [x[3] for x in changed])
       self.populate_table()
 
 
@@ -612,6 +637,7 @@ class CrosshairApp(QApplication):
 
     weapons_list = item["weapons_list"]
     new_list = item["previous_list" if undo else "current_list"]
+    values_list = item.get("previous_values" if undo else "current_values")
     log = item["log"]
     failed = []
 
@@ -622,7 +648,15 @@ class CrosshairApp(QApplication):
       if weapon not in self.parser.cfgs:
         continue
 
-      if not self.modify_weapon(weapon, xhair):
+      if values_list:
+        values = values_list[i]
+      elif any(x["name"] == xhair for x in self.xhairs):
+        values = None
+      else:
+        # Saved by an older version, which only remembered the name
+        values = self.get_default_values(weapon, xhair)
+
+      if not self.modify_weapon(weapon, xhair, values):
         failed.append(weapon)
 
     self.log_saved(failed)
