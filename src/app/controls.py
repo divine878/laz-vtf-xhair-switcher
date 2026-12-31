@@ -118,6 +118,9 @@ class Controls(QGridLayout):
 
       self.crosshair_image.setPixmap(self.crosshair_image_pixmap)
       self.crosshair_image.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter);
+    else:
+      # Don't leave the last crosshair's preview up
+      self.crosshair_image.setPixmap(QPixmap())
 
   def update_info(self, weapons):
     """ Change the info textbox to reflect passed in weapons list data """\
