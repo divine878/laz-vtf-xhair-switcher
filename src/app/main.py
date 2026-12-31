@@ -45,6 +45,20 @@ class CrosshairAppOptions:
     self.custom_apply_groups = {}
     self.history = CrosshairHistory()
 
+    # History of the other crosshair folders, by path. Undoing in the wrong folder would change its scripts
+    self.other_histories = {}
+
+  def change_path(self, path):
+    """ Switch to another crosshair folder and its own history """
+    def get_key(x):
+      return os.path.normcase(os.path.abspath(x))
+
+    if self.cfg_path and get_key(path) != get_key(self.cfg_path):
+      self.other_histories[get_key(self.cfg_path)] = self.history
+      self.history = self.other_histories.pop(get_key(path), None) or CrosshairHistory()
+
+    self.cfg_path = path
+
 class CrosshairHistory:
   def __init__(self):
     self.undo_stack = []
@@ -313,7 +327,7 @@ class CrosshairApp(QApplication):
         else:
           sys.exit()
     else:
-      self.options.cfg_path = path
+      self.options.change_path(path)
 
 
   def parse_cfgs(self):
