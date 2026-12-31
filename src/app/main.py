@@ -15,7 +15,7 @@ from constants.ui import PATHSELECT_INVALID_DIALOG_TEXT, PATHSELECT_INVALID_DIAL
   PATHSELECT_INVALID_DIALOG_TITLE
 from constants.constants import DATA_FILE_PATH, ASSET_ICON_APP, ASSET_SAMPLE_SCRIPTS, APPLY_SELECTION,\
   APPLY_CLASS, APPLY_SLOT, APPLY_ALL, BULK_APPLY_OPTIONS, ITALIC_TAG, BOLD_TAG, UNSUPPORTED_XHAIR_LOGS, \
-  DEFAULT_CROSSHAIRS_FILE
+  DEFAULT_CROSSHAIRS_FILE, CUSTOM_CROSSHAIRS_FOLDER
 from utils import get_association
 
 from utils import change_xhair_in_cfg, prepare_entries, gen_hash, \
@@ -174,10 +174,32 @@ class CrosshairApp(QApplication):
       if names:
         self.add_log("{}: {}".format(log, ITALIC_TAG).format(", ".join(names)))
 
+    missing = self.get_missing_xhairs()
+
+    if missing:
+      self.add_log("These crosshairs are missing, so pick new ones for the weapons that use them: {}".format(ITALIC_TAG).format(
+        ", ".join("{} ({})".format(name, ", ".join(weapons)) for name, weapons in missing.items())))
+
     self.controls.selector.combo.clear()
     self.controls.selector.combo.addItems([x["name"] for x in self.xhairs])
     self.populate_table()
     self.top_bar.path.setText(self.options.cfg_path)
+
+  def get_missing_xhairs(self):
+    """ Custom crosshairs that weapons use but aren't in the crosshair folder, as { name: weapons } """
+    missing = {}
+
+    for weapon, cfg in self.parser.cfgs.items():
+      file = get_crosshair_values(cfg)["file"].replace("\\", "/")
+
+      # TF2's own crosshairs aren't supposed to be in the folder
+      if not file.lower().startswith(CUSTOM_CROSSHAIRS_FOLDER):
+        continue
+
+      if not os.path.isfile(os.path.join(self.options.cfg_path, "materials", "{}.vtf".format(file))):
+        missing.setdefault(get_xhair_from_cfg(cfg), []).append(weapon)
+
+    return missing
 
   def refresh(self):
     """ Load everything from the crosshair folder again, like restarting the app would """
