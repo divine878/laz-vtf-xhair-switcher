@@ -137,16 +137,140 @@ def apply_explosion_effects(scripts_dir, values):
   return changed_files
 
 
-def _muzzleflash_prefix_match(line, key):
-  """ Matches leading whitespace + optional existing "//" comment, right before the key """
-  pattern = r'^(\s*)(//\s*)?(?="{}")'.format(re.escape(key))
-  return re.match(pattern, line)
+def _effect_pattern(key):
+  """ Matches a firing effect line: optional "//", the key, its value and whatever comes after, quoted or not """
+  return re.compile(
+    r'^(?P<indent>\s*)(?P<comment>//\s*)?(?P<key>"{0}"|{0}(?![^\s"]))(?P<gap>[ \t]*)'
+    r'(?P<value>"[^"]*"|(?!//)[^\s"{{}}]+)?(?P<rest>[ \t]*(?://.*)?)(?P<eol>\r?\n?)$'.format(re.escape(key)),
+    re.IGNORECASE
+  )
 
 
-def get_muzzleflash_state(scripts_dir, keys=None):
+def _match_effect(line, key):
+  """ Return the match for a firing effect line, or None if the line is something else """
+  m = _effect_pattern(key).match(line)
+
+  if not m:
+    return None
+
+  # Without any quotes, a commented line could also just be someone's note that mentions the key
+  if m.group("comment") and '"' not in m.group("key") + (m.group("value") or "") \
+      and not re.search(r'[_/\\]', m.group("value") or ""):
+    return None
+
+  return m
+
+
+def _effect_value(m):
+  return (m.group("value") or "").strip('"').strip()
+
+
+def _build_effect_line(m, value, commented):
+  """ Rebuild the line with quotes around the key and value, keeping everything else as it was """
+  rest = m.group("rest")
+
+  # With no value at all, the space before a comment was already counted as the one after the key
+  if rest and not m.group("value"):
+    rest = " " + rest.lstrip()
+
+  return '{}{}"{}"{}"{}"{}{}'.format(
+    m.group("indent"), (m.group("comment") or "// ") if commented else "", m.group("key").strip('"'),
+    m.group("gap") or "\t", value, rest, m.group("eol")
+  )
+
+
+def _get_sample_effect(sample_dir, filename, key):
+  """ The original value of a firing effect for this weapon, or None if the weapon doesn't have one """
+  path = os.path.join(sample_dir, filename.lower())
+
+  if not os.path.isfile(path):
+    return None
+
+  for line in _read_lines(path):
+    m = _match_effect(line, key)
+
+    if m and _effect_value(m):
+      return _effect_value(m)
+
+  return None
+
+
+def _main_section_keys(lines):
+  """ The (line number, lowercase key) of each setting directly inside WeaponData, commented out or not """
+  found = []
+  depth = 0
+
+  for i, line in enumerate(lines):
+    m = re.match(r'^\s*(?://\s*)?"?([a-z0-9_]+)"?[ \t]+"', line, re.IGNORECASE)
+
+    if m and depth == 1:
+      found.append((i, m.group(1).lower()))
+
+    # Only count brackets that aren't inside quotes or a comment
+    code = re.sub(r'"[^"]*"|//.*', '', line)
+    depth += code.count("{") - code.count("}")
+
+  return found
+
+
+def _find_insert_position(lines, sample_lines, key):
+  """ Where a missing setting belongs: right after the setting that comes before it in the sample script """
+  existing = {name: i for i, name in _main_section_keys(lines)}
+  before = []
+  comments = []
+
+  for i, name in _main_section_keys(sample_lines):
+    if name == key.lower():
+      # Comments right above the setting, e.g. "// Muzzleflash"
+      while i > 0 and sample_lines[i - 1].strip().startswith("//"):
+        i -= 1
+        comments.append(sample_lines[i].strip())
+      break
+    before.append(name)
+
+  for name in reversed(before):
+    if name in existing:
+      position = existing[name] + 1
+
+      while position < len(lines) and lines[position].strip() in comments:
+        position += 1
+
+      return position
+
+  # Otherwise put it at the top of the main section
+  for i, line in enumerate(lines):
+    if "{" in re.sub(r'"[^"]*"|//.*', '', line):
+      return i + 1
+
+  return None
+
+
+def _add_missing_effect(lines, sample_dir, filename, key):
+  """ Add a firing effect that was deleted from the script. Returns whether it was added """
+  value = _get_sample_effect(sample_dir, filename, key)
+
+  if not value or any(_match_effect(line, key) for line in lines):
+    return False
+
+  position = _find_insert_position(lines, _read_lines(os.path.join(sample_dir, filename.lower())), key)
+
+  if position is None:
+    return False
+
+  previous = lines[position - 1]
+  eol = "\r\n" if previous.endswith("\r\n") else "\n"
+  indent = re.match(r'[ \t]*', previous).group(0) if "{" not in previous else "\t"
+  lines.insert(position, '{}"{}"\t"{}"{}'.format(indent, key, value, eol))
+
+  return True
+
+
+def get_muzzleflash_state(scripts_dir, keys=None, sample_dir=None):
   """
   Scan all tf_weapon_*.txt files and infer the current overall on/off state of the given
-  keys (default: both BrassModel and MuzzleFlashParticleEffect). True = uncommented/on.
+  keys (default: both BrassModel and MuzzleFlashParticleEffect). A line counts as off if it's
+  commented out or if its value is empty, which is how comfig.app turns these effects off.
+  With sample_dir, lines that the sample script has but the user's script doesn't count as off too.
   Defaults to True if no matching lines are found anywhere.
   """
   keys = MUZZLEFLASH_KEYS if keys is None else keys
@@ -165,14 +289,19 @@ def get_muzzleflash_state(scripts_dir, keys=None):
     if not os.path.isfile(path):
       continue
 
-    for line in _read_lines(path):
-      for key in keys:
-        m = _muzzleflash_prefix_match(line, key)
-        if m:
-          if m.group(2):
-            off_count += 1
-          else:
-            on_count += 1
+    lines = _read_lines(path)
+
+    for key in keys:
+      matches = [m for m in (_match_effect(line, key) for line in lines) if m]
+
+      for m in matches:
+        if m.group("comment") or not _effect_value(m):
+          off_count += 1
+        else:
+          on_count += 1
+
+      if not matches and sample_dir and _get_sample_effect(sample_dir, filename, key):
+        off_count += 1
 
   if on_count == 0 and off_count == 0:
     return True
@@ -180,12 +309,15 @@ def get_muzzleflash_state(scripts_dir, keys=None):
   return on_count >= off_count
 
 
-def set_muzzleflash_enabled(scripts_dir, enabled, keys=None):
+def set_muzzleflash_enabled(scripts_dir, enabled, keys=None, sample_dir=None):
   """
   Comment (off) or uncomment (on) the given keys' lines across every tf_weapon_*.txt file
   in scripts_dir. keys defaults to both BrassModel and MuzzleFlashParticleEffect; pass
-  [MUZZLEFLASH_KEY] or [BRASS_KEY] to control just one. Only those keys' lines are ever
-  touched; everything else in each file is left exactly as-is.
+  [MUZZLEFLASH_KEY] or [BRASS_KEY] to control just one.
+
+  When turning on, empty values are filled in and deleted lines are added back, both using the
+  same weapon's script in sample_dir.
+  Missing quotes are added. Comments after the value and everything else in the file are kept.
 
   Returns the list of filenames that were actually modified.
   """
@@ -209,22 +341,35 @@ def set_muzzleflash_enabled(scripts_dir, enabled, keys=None):
 
     for i, line in enumerate(lines):
       for key in keys:
-        m = _muzzleflash_prefix_match(line, key)
+        m = _match_effect(line, key)
 
         if not m:
           continue
 
-        indent, comment = m.group(1), m.group(2)
-        rest_of_line = line[m.end():]
+        value = _effect_value(m)
+        commented = bool(m.group("comment"))
 
-        if enabled and comment:
-          lines[i] = "{}{}".format(indent, rest_of_line)
-          file_changed = True
-        elif not enabled and not comment:
-          lines[i] = "{}// {}".format(indent, rest_of_line)
+        if enabled:
+          value = value or (_get_sample_effect(sample_dir, filename, key) if sample_dir else None)
+
+          # Nothing to turn on if the original value isn't known
+          if not value:
+            continue
+
+          commented = False
+        elif value:
+          commented = True
+
+        new_line = _build_effect_line(m, value, commented)
+
+        if new_line != line:
+          lines[i] = new_line
           file_changed = True
 
-        line = lines[i]
+    if enabled and sample_dir:
+      for key in keys:
+        if _add_missing_effect(lines, sample_dir, filename, key):
+          file_changed = True
 
     if file_changed:
       _write_lines(path, lines)

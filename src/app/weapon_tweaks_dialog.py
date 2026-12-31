@@ -48,12 +48,17 @@ class WeaponTweaksDialog(QDialog):
 
     self.explosion_inputs = {}
 
+    # Only these are saved, so that other changes don't overwrite weapons with their own explosions
+    self.edited_explosions = set()
+
     for key in EXPLOSION_KEYS:
       explosion_layout.addWidget(QLabel(EXPLOSION_LABELS[key]))
 
       edit = QLineEdit()
       edit.setText(current_values.get(key, ""))
       edit.setPlaceholderText("Leave blank to leave unchanged")
+
+      edit.textEdited.connect(lambda _, key=key: self.edited_explosions.add(key))
 
       self.explosion_inputs[key] = edit
       explosion_layout.addWidget(edit)
@@ -72,13 +77,13 @@ class WeaponTweaksDialog(QDialog):
 
     self.muzzle_button = QPushButton()
     self.muzzle_button.setCheckable(True)
-    self.muzzle_button.setChecked(get_muzzleflash_state(scripts_dir, [MUZZLEFLASH_KEY]))
+    self.muzzle_button.setChecked(get_muzzleflash_state(scripts_dir, [MUZZLEFLASH_KEY], sample_dir))
     self.muzzle_button.setToolTip("Turns the MuzzleFlashParticleEffect line on or off")
     self.muzzle_button.clicked.connect(self.update_toggle_texts)
 
     self.brass_button = QPushButton()
     self.brass_button.setCheckable(True)
-    self.brass_button.setChecked(get_muzzleflash_state(scripts_dir, [BRASS_KEY]))
+    self.brass_button.setChecked(get_muzzleflash_state(scripts_dir, [BRASS_KEY], sample_dir))
     self.brass_button.setToolTip("Turns the BrassModel (ejected shell casing) line on or off")
     self.brass_button.clicked.connect(self.update_toggle_texts)
 
@@ -112,17 +117,18 @@ class WeaponTweaksDialog(QDialog):
     for key, edit in self.explosion_inputs.items():
       if key in defaults:
         edit.setText(defaults[key])
+        self.edited_explosions.add(key)
 
   def on_save_clicked(self):
-    values = {key: edit.text().strip() for key, edit in self.explosion_inputs.items()}
+    values = {key: self.explosion_inputs[key].text().strip() for key in self.edited_explosions}
     before = snapshot_weapon_files(self.scripts_dir)
     explosion_files = apply_explosion_effects(self.scripts_dir, values)
 
     muzzle_enabled = self.muzzle_button.isChecked()
-    muzzle_files = set_muzzleflash_enabled(self.scripts_dir, muzzle_enabled, [MUZZLEFLASH_KEY])
+    muzzle_files = set_muzzleflash_enabled(self.scripts_dir, muzzle_enabled, [MUZZLEFLASH_KEY], self.sample_dir)
 
     brass_enabled = self.brass_button.isChecked()
-    brass_files = set_muzzleflash_enabled(self.scripts_dir, brass_enabled, [BRASS_KEY])
+    brass_files = set_muzzleflash_enabled(self.scripts_dir, brass_enabled, [BRASS_KEY], self.sample_dir)
 
     # Keep only the files that actually changed, so undo/redo can put them back
     after = snapshot_weapon_files(self.scripts_dir)
