@@ -32,9 +32,6 @@ from app.crash_dialog import install_crash_handler, on_crash
 from weapon_tweaks import restore_weapon_files
 
 
-
-
-
 class CrosshairAppOptions:
   def __init__(self):
     self.cfg_path = ''
@@ -570,7 +567,6 @@ class CrosshairApp(QApplication):
     self.populate_table()
 
 
-
   def on_apply(self, action_type, new_xhair):
     """ User has tried to apply a new crosshair to selected weapon(s) """
     changed = []
@@ -754,8 +750,6 @@ class CrosshairApp(QApplication):
     if old_path != self.options.cfg_path:
       self.initialize()
       self.add_log('Changed path to {}'.format(ITALIC_TAG).format(self.options.cfg_path))
-
-
 
 
 def show_app():

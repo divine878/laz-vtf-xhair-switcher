@@ -113,7 +113,7 @@ class Controls(QGridLayout):
       self.crosshair_image_pixmap = QPixmap(image_path)
 
       self.crosshair_image.setPixmap(self.crosshair_image_pixmap)
-      self.crosshair_image.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter);
+      self.crosshair_image.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter)
     else:
       # Don't leave the last crosshair's preview up
       self.crosshair_image.setPixmap(QPixmap())

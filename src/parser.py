@@ -49,7 +49,6 @@ def get_submap(cfg, start_index):
   return []
 
 
-
 class CfgParser:
   def __init__(self):
     self.cfgs = OrderedDict()

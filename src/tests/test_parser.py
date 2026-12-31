@@ -15,7 +15,6 @@ parsed_cfg_one_header_one_attribute = OrderedDict([
 ])
 
 
-
 cfg_nested_headers_with_siblings = [
   '"OuterHeader"\n',
   '{\n',
@@ -46,7 +45,6 @@ parsed_cfg_nested_headers_with_siblings = OrderedDict([
     ]))
   ]))
 ])
-
 
 
 cfg_weird_formatting = [

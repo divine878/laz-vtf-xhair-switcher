@@ -31,6 +31,6 @@ class Logs(QTextEdit):
         return "0" + out if len(out) == 1 else out
 
     self.logs.append([time, log])
-    self.moveCursor(QTextCursor.MoveOperation.End);
+    self.moveCursor(QTextCursor.MoveOperation.End)
     self.insertHtml("<b>({}:{}:{})</b> {}<br/>".format(
-        pad(time[0]), pad(time[1]), pad(time[2]), log));
+        pad(time[0]), pad(time[1]), pad(time[2]), log))
