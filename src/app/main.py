@@ -165,7 +165,7 @@ class CrosshairApp(QApplication):
       self.add_log("Couldn't create a preview for {}".format(ITALIC_TAG).format(", ".join(failed_previews)))
 
     if self.hidden_xhairs:
-      self.add_log("Hidden because TF2 doesn't support VTF version 7.5. Save these as 7.4 or lower to use them: {}".format(ITALIC_TAG).format(", ".join(self.hidden_xhairs)))
+      self.add_log("Hidden because TF2 doesn't support VTF versions above 7.4. Save these as 7.4 or lower to use them: {}".format(ITALIC_TAG).format(", ".join(self.hidden_xhairs)))
 
     self.controls.selector.combo.clear()
     self.controls.selector.combo.addItems([x["name"] for x in self.xhairs])
