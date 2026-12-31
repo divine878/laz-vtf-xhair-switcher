@@ -3,7 +3,7 @@ from PyQt6.QtGui import *
 from PyQt6.QtCore import *
 
 from utils import get_app, resource_path
-from constants.constants import ASSET_ICON_INFO, ASSET_ICON_UNDO, ASSET_ICON_REDO, ASSET_ICON_APP
+from constants.constants import ASSET_ICON_INFO, ASSET_ICON_UNDO, ASSET_ICON_REDO, ASSET_ICON_REFRESH, ASSET_ICON_APP
 
 class ButtonBar(QHBoxLayout):
   def __init__(self):
@@ -30,7 +30,15 @@ class ButtonBar(QHBoxLayout):
     self.info_button.setIconSize(QSize(23, 23))
     self.info_button.clicked.connect(self.show_info)
 
+    self.refresh_button = QPushButton('')
+    self.refresh_button.setToolTip('Refresh crosshairs and weapon scripts')
+    self.refresh_button.setFixedSize(QSize(32, 32))
+    self.refresh_button.setIcon(QIcon(QPixmap(resource_path(ASSET_ICON_REFRESH))))
+    self.refresh_button.setIconSize(QSize(23, 23))
+    self.refresh_button.clicked.connect(lambda : get_app().RefreshSignal.emit())
+
     self.addWidget(self.info_button, 1, Qt.AlignmentFlag.AlignRight)
+    self.addWidget(self.refresh_button, 0, Qt.AlignmentFlag.AlignRight)
     self.addWidget(self.undo_button, 0, Qt.AlignmentFlag.AlignRight)
     self.addWidget(self.redo_button, 0, Qt.AlignmentFlag.AlignRight)
 

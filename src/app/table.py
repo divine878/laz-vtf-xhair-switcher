@@ -25,6 +25,9 @@ class Table(QTableWidget):
 
   def populate(self, cfgs, display_type):
     """ Populate contents of the main table using the parsed configs """
+    if len(cfgs) == 0:
+      self.setRowCount(0)
+
     if len(cfgs) > 0:
       header = self.horizontalHeader()
 

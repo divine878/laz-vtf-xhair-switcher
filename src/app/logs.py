@@ -19,6 +19,10 @@ class Logs(QTextEdit):
 
     self.LogSignal.connect(self.add_log)
 
+  def clear_logs(self):
+    self.logs = []
+    self.clear()
+
   def add_log(self, log):
     now = datetime.datetime.now()
     time = [now.hour, now.minute, now.second]

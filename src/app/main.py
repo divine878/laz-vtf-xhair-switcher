@@ -96,6 +96,7 @@ class CrosshairApp(QApplication):
   PathChangeSignal = pyqtSignal()
   RepairScriptsSignal = pyqtSignal()
   WeaponTweaksSignal = pyqtSignal()
+  RefreshSignal = pyqtSignal()
 
   def __init__(self):
     super().__init__([])
@@ -135,6 +136,7 @@ class CrosshairApp(QApplication):
     self.PathChangeSignal.connect(self.on_path_change)
     self.RepairScriptsSignal.connect(self.repair_scripts)
     self.WeaponTweaksSignal.connect(self.open_weapon_tweaks)
+    self.RefreshSignal.connect(self.refresh)
 
     self.exec()
     self.write_options()
@@ -143,7 +145,12 @@ class CrosshairApp(QApplication):
     self.table.populate(self.parser.cfgs, self.options.weapon_display_type)
 
   def initialize(self):
-    self.xhairs = get_xhairs("{}/materials/vgui/replay/thumbnails".format(self.options.cfg_path))
+    xhairs = get_xhairs("{}/materials/vgui/replay/thumbnails".format(self.options.cfg_path))
+
+    # TF2 can't show these, so they can't be picked either
+    unsupported = get_unsupported_xhairs(xhairs)
+    self.xhairs = [x for x in xhairs if x["name"] not in unsupported]
+
     initialize_local_storage()
     self.parse_cfgs()
     failed_previews = self.controls.generate_previews(self.xhairs)
@@ -151,15 +158,25 @@ class CrosshairApp(QApplication):
     if failed_previews:
       self.add_log("Couldn't create a preview for {}".format(ITALIC_TAG).format(", ".join(failed_previews)))
 
-    unsupported = get_unsupported_xhairs(self.xhairs)
-
     if unsupported:
-      self.add_log("TF2 doesn't support VTF version 7.5. Save these as 7.4 or lower: {}".format(ITALIC_TAG).format(", ".join(unsupported)))
+      self.add_log("Hidden because TF2 doesn't support VTF version 7.5. Save these as 7.4 or lower to use them: {}".format(ITALIC_TAG).format(", ".join(unsupported)))
 
     self.controls.selector.combo.clear()
     self.controls.selector.combo.addItems([x["name"] for x in self.xhairs])
     self.populate_table()
     self.top_bar.path.setText(self.options.cfg_path)
+
+  def refresh(self):
+    """ Load everything from the crosshair folder again, like restarting the app would """
+    xhair = self.controls.selector.combo.currentText()
+
+    self.logs.clear_logs()
+    self.table.clearSelection()
+    self.initialize()
+
+    # Keep the same crosshair selected if it's still there
+    self.controls.selector.combo.setCurrentIndex(max(self.controls.selector.combo.findText(xhair), 0))
+    self.add_log("Refreshed crosshairs and weapon scripts")
 
   def build_gui(self):
     """ Create layout and instantiate all  portions of the UI """

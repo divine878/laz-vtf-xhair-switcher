@@ -19,6 +19,7 @@ MAX_VTF_VERSION = (7, 4)
 ASSET_ICON_APP = "assets/app.png"
 ASSET_ICON_UNDO = "assets/undo.png"
 ASSET_ICON_REDO = "assets/redo.png"
+ASSET_ICON_REFRESH = "assets/refresh.png"
 ASSET_ICON_INFO = "assets/info.png"
 ASSET_SAMPLE_SCRIPTS = "assets/sample-scripts"
 
