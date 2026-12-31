@@ -2,6 +2,7 @@ from PyQt6.QtWidgets import *
 from PyQt6.QtGui import *
 from PyQt6.QtCore import *
 
+from app.dialog import Dialog
 from weapon_tweaks import EXPLOSION_KEYS, MUZZLEFLASH_KEY, BRASS_KEY, get_explosion_defaults, \
   get_current_explosion_values, apply_explosion_effects, \
   get_muzzleflash_state, set_muzzleflash_enabled, snapshot_weapon_files
@@ -13,7 +14,7 @@ EXPLOSION_LABELS = {
 }
 
 
-class WeaponTweaksDialog(QDialog):
+class WeaponTweaksDialog(Dialog):
   @staticmethod
   def show_dialog(parent, sample_dir, scripts_dir, backup=None):
     instance = WeaponTweaksDialog(parent, sample_dir, scripts_dir, backup)
@@ -107,10 +108,6 @@ class WeaponTweaksDialog(QDialog):
     main_layout.addWidget(self.button_box)
 
     self.setLayout(main_layout)
-
-    # Start without a text box active, and let clicking an empty spot leave the one that is
-    self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
-    self.setFocus()
 
   def update_toggle_texts(self):
     self.muzzle_button.setText("Muzzle Flash: {}".format("ON" if self.muzzle_button.isChecked() else "OFF"))

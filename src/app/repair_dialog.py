@@ -2,9 +2,10 @@ from PyQt6.QtWidgets import *
 from PyQt6.QtGui import *
 from PyQt6.QtCore import *
 
+from app.dialog import Dialog
 from utils import get_association
 
-class RepairDialog(QDialog):
+class RepairDialog(Dialog):
   @staticmethod
   def getWeaponsToRepair(parent, broken, missing, display_type=False):
     """ Show the dialog and return the (broken, missing) weapons the user picked """
