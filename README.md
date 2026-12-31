@@ -1,5 +1,12 @@
 # laz-vtf-crosshair-switcher
-![Crosshair switcher screenshot](docs/images/screenshot.png)
+
+<p align="center">
+  <img src="docs/images/main.png" alt="Main window">
+</p>
+<p align="center">
+  <img src="docs/images/weapon-tweaks.png" alt="Weapon Tweaks">
+  <img src="docs/images/repair-scripts.png" alt="Repair Scripts">
+</p>
 
 # Version
 4.0
