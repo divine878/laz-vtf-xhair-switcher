@@ -1,4 +1,5 @@
 import copy
+import html
 import sys
 import os
 import pickle
@@ -175,6 +176,10 @@ class CrosshairApp(QApplication):
 
     self.log_failed("open", self.unreadable_scripts)
 
+    if self.skipped_scripts:
+      self.add_log("Left out so that nothing in them gets lost, because the app can't read every line. Put each setting on its own line: {}".format(ITALIC_TAG).format(
+        ", ".join("{} ({})".format(name, html.escape(line)) for name, line in self.skipped_scripts.items())))
+
     if failed_previews:
       self.add_log("Couldn't create a preview for {}".format(ITALIC_TAG).format(", ".join(failed_previews)))
 
@@ -343,6 +348,9 @@ class CrosshairApp(QApplication):
     self.parser.invalid_scripts = []
     self.unreadable_scripts = []
 
+    # Scripts with a line the app can't read, along with the first one. Applying a crosshair would delete it
+    self.skipped_scripts = {}
+
     for entry in self.entries:
       label = entry["name"]
 
@@ -352,13 +360,17 @@ class CrosshairApp(QApplication):
         continue
 
       # A script that's too broken to read counts as invalid, so it can still be repaired
+      self.parser.unread_lines = []
+
       try:
         parsed = self.parser.parse_cfg(entry["contents"])
         valid = self.parser.validate_cfg(parsed)
       except Exception:
         valid = False
 
-      if valid:
+      if valid and self.parser.unread_lines:
+        self.skipped_scripts[label] = self.parser.unread_lines[0]
+      elif valid:
         self.parser.cfgs[label] = parsed
       else:
         self.parser.invalid_scripts.append(label)

@@ -53,6 +53,7 @@ class CfgParser:
   def __init__(self):
     self.cfgs = OrderedDict()
     self.invalid_scripts = []
+    self.unread_lines = []
 
   def parse_cfg(self, cfg):
     data_map = OrderedDict()
@@ -112,6 +113,10 @@ class CfgParser:
 
         elif re.search(RE_BRACKET_CLOSE, ln):
             inline_key = "}"
+
+        # Anything else, like two settings on one line, would be missing from the file after it's saved again
+        elif ln.strip():
+            self.unread_lines.append(ln.strip())
 
         if inline_key and inline_cmt:
             data_map["#inline_{}".format(inline_key)] = inline_cmt
