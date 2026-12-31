@@ -2,7 +2,6 @@ import copy
 import sys
 import os
 import pickle
-import re
 import shutil
 
 from PyQt6.QtWidgets import *
@@ -10,7 +9,6 @@ from PyQt6.QtGui import *
 from PyQt6.QtCore import *
 
 from constants.associations import weapon_associations
-from constants.regex import RE_WEAPON
 from constants.ui import PATHSELECT_INVALID_DIALOG_TEXT, PATHSELECT_INVALID_DIALOG_INFO_TEXT, \
   PATHSELECT_INVALID_DIALOG_TITLE
 from constants.constants import DATA_FILE_PATH, ASSET_ICON_APP, ASSET_SAMPLE_SCRIPTS, APPLY_SELECTION,\

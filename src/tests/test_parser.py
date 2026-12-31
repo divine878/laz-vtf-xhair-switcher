@@ -1,4 +1,3 @@
-from ast import parse
 from src.parser import CfgParser
 from collections import OrderedDict
 

@@ -2,7 +2,6 @@ import re
 import string
 import unicodedata
 from collections import OrderedDict
-from sysconfig import parse_config_h
 from constants.regex import RE_BRACKET_OPEN, RE_BRACKET_CLOSE, RE_DATA, RE_COMMENT, RE_HEADER, RE_INLINE_COMMENT
 from constants.constants import REQUIRED_CFG
 

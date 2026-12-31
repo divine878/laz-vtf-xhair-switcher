@@ -2,7 +2,6 @@ from PyQt6.QtWidgets import *
 from PyQt6.QtGui import *
 from PyQt6.QtCore import *
 
-from utils import get_app
 import datetime
 
 class Logs(QTextEdit):

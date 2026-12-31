@@ -1,4 +1,3 @@
-from audioop import reverse
 import os
 import re
 import struct
