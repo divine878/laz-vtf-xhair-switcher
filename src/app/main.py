@@ -604,19 +604,11 @@ class CrosshairApp(QApplication):
         if action_type == APPLY_SELECTION:
           modify(data["code"])
 
-        elif action_type == APPLY_CLASS:
-          cur_class = data["class"]
-          filtered = list(filter(lambda x, check=cur_class : weapon_associations[x]["class"] == check, all_weapons))
-
-          for wep in filtered:
-            modify(wep)
-
-        elif action_type == APPLY_SLOT:
-          cur_slot = data["slot"]
-          filtered = list(filter(lambda x, check=cur_slot : weapon_associations[x]["slot"] == check, all_weapons))
-
-          for wep in filtered:
-            modify(wep)
+        # These are "class" and "slot", the same names that the weapon list uses
+        elif action_type in (APPLY_CLASS, APPLY_SLOT):
+          for wep in all_weapons:
+            if weapon_associations[wep][action_type] == data[action_type]:
+              modify(wep)
 
         elif action_type == APPLY_ALL:
           for wep in all_weapons:
