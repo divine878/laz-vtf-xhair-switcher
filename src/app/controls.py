@@ -53,8 +53,9 @@ class Controls(QGridLayout):
       with open(PREVIEW_HASH_PATH, "rb") as f:
         try:
           hashes = pickle.load(f)
-        except:
-          f.close()
+        except Exception:
+          # All the previews are made again if the saved list is damaged
+          pass
 
     def gen_preview(xpath, xname, ipath):
       vtf_parser = Parser(xpath)

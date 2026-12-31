@@ -377,8 +377,9 @@ class CrosshairApp(QApplication):
           for k in loaded.__dict__.keys():
             setattr(self.options, k, getattr(loaded, k))
 
-        except:
-          f.close()
+        except Exception:
+          # Start with the default settings if the saved ones are damaged
+          pass
 
 
   def write_options(self):
