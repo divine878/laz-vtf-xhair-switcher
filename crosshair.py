@@ -5,7 +5,9 @@ import ctypes
 
 sys.path.insert(0, os.path.abspath('./src'))
 
-from src.utils import initialize_local_storage
+from utils import initialize_local_storage
+
+# Saved settings refer to this module by name, so importing it as app.main would reset them for everyone
 from src.app.main import show_app
 
 # Get the icon to show on the windows taskbar

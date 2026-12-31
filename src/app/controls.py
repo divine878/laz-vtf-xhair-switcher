@@ -8,13 +8,12 @@ from math import floor
 from PyQt6.QtWidgets import *
 from PyQt6.QtGui import *
 from PyQt6.QtCore import *
-from src.constants.constants import PREVIEW_HASH_PATH
 
 from vtf2img import Parser
 from utils import get_app, resource_path
 from app.selector import Selector
 from app.options import Options
-from constants.constants import XHAIR_PREVIEW_BG, DATA_DIR, BLUE_TAG, ASSET_DEFAULT_CROSSHAIRS
+from constants.constants import XHAIR_PREVIEW_BG, DATA_DIR, PREVIEW_HASH_PATH, BLUE_TAG, ASSET_DEFAULT_CROSSHAIRS
 from constants.associations import weapon_associations, reverse_associations
 
 class Controls(QGridLayout):

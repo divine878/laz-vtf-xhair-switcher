@@ -1,9 +1,8 @@
 from PyQt6.QtWidgets import *
 from PyQt6.QtGui import *
 from PyQt6.QtCore import *
-from src.utils import get_association
 
-from utils import get_app, get_xhair_from_cfg
+from utils import get_app, get_association, get_xhair_from_cfg
 
 class Table(QTableWidget):
   def __init__(self):
