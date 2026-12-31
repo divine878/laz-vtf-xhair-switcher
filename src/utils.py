@@ -5,7 +5,7 @@ import sys
 
 from PyQt6.QtWidgets import QApplication
 
-from constants.constants import FOLDER_PATH, DATA_DIR, MAX_VTF_VERSION, DXT_FORMATS, DXT1_ONE_BIT_ALPHA_FORMAT, CROSSHAIR_KEYS
+from constants.constants import DATA_DIR, MAX_VTF_VERSION, DXT_FORMATS, DXT1_ONE_BIT_ALPHA_FORMAT, CROSSHAIR_KEYS
 from constants.regex import RE_WEAPON
 from constants.associations import weapon_associations, reverse_associations
 
@@ -21,9 +21,6 @@ def gen_hash():
     ha.update(str(time.time()).encode("utf-8"))
 
     return ha.hexdigest()[:15]
-
-def get_scripts_path():
-    return "{}/scripts".format(FOLDER_PATH)
 
 def read_cfgs(dirname):
   if not os.path.isdir(dirname):
