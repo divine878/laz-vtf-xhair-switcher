@@ -642,19 +642,29 @@ class CrosshairApp(QApplication):
         [x[2] for x in changed], [x[3] for x in changed])
       self.populate_table()
 
+      if self.selected_items:
+        self.update_weapon_preview()
+
 
   def on_weapon_selected(self, selected_items):
     """ User has selected a weapon in the table """
     self.selected_items = list(zip(selected_items[::2], selected_items[1::2]))
 
-    default = self.get_default_position(selected_items[::2])
+    self.update_weapon_preview()
+    self.controls.update_info(selected_items[::2])
+
+
+  def update_weapon_preview(self):
+    """ Preview the crosshair that the selected weapons use now """
+    weapons = [x[0] for x in self.selected_items]
+    default = self.get_default_position(weapons)
 
     if default:
       self.controls.show_default_preview(*default)
-    else:
-      self.controls.update_xhair_preview(selected_items[1::2])
+      return
 
-    self.controls.update_info(selected_items[::2])
+    codes = [(get_association(x) or {}).get("code") for x in weapons]
+    self.controls.update_xhair_preview([get_xhair_from_cfg(self.parser.cfgs[x]) for x in codes if x in self.parser.cfgs])
 
 
   def get_default_position(self, weapons):
@@ -700,6 +710,10 @@ class CrosshairApp(QApplication):
       self.add_log("{} `<span style=\"font-style: italic\">{}</span>`".format("Undid" if undo else "Redid", item["log"]))
       self.parse_cfgs()
       self.populate_table()
+
+      if self.selected_items:
+        self.update_weapon_preview()
+
       return
 
     weapons_list = item["weapons_list"]
@@ -734,6 +748,9 @@ class CrosshairApp(QApplication):
 
     self.add_log("{} `<span style=\"font-style: italic\">{}</span>`".format("Undid" if undo else "Redid", log))
     self.populate_table()
+
+    if self.selected_items:
+      self.update_weapon_preview()
 
   def cancel_undo_redo(self, undo):
     """ Nothing could be saved, so put the item back to let the user try again """
