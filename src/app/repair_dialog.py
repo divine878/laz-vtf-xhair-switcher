@@ -30,7 +30,7 @@ class RepairDialog(QDialog):
     self.button_box.rejected.connect(self.reject)
 
     if len(broken) > 0 or len(missing) > 0:
-      self.setFixedSize(400, 480)
+      self.setFixedSize(400, 420)
       self.button_box.setStandardButtons(QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.Ok)
       self.button_box.button(QDialogButtonBox.StandardButton.Ok).setText("Repair")
 
