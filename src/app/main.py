@@ -386,10 +386,6 @@ class CrosshairApp(QApplication):
     try:
       initialize_local_storage()
 
-      if os.path.exists(DATA_FILE_PATH):
-        with open(DATA_FILE_PATH, "w") as f:
-          f.close()
-
       with open(DATA_FILE_PATH, "wb") as f:
         pickle.dump(self.options, f)
     except OSError as e:

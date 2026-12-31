@@ -145,10 +145,7 @@ def write_cfg(lines, cfg_path, xhair):
   if not os.path.exists(xhair_path):
     return
 
-  with open(xhair_path, 'w') as f:
-    f.close()
-
-  with open(xhair_path, 'a', encoding="utf-8", errors="surrogateescape") as f:
+  with open(xhair_path, "w", encoding="utf-8", errors="surrogateescape") as f:
     f.write("".join(lines).rstrip("\n"))
 
 def is_cfg_changed(lines, cfg_path, xhair):

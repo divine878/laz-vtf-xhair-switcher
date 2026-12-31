@@ -91,10 +91,6 @@ class Controls(QGridLayout):
 
       progress.setValue(floor(i / len(xhairs) * 100))
 
-    if os.path.exists(PREVIEW_HASH_PATH):
-      with open(PREVIEW_HASH_PATH, "w") as f:
-        f.close()
-
     with open(PREVIEW_HASH_PATH, "wb") as f:
       pickle.dump(hashes, f)
 
