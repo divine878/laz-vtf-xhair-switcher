@@ -31,7 +31,7 @@ class ButtonBar(QHBoxLayout):
     self.info_button.clicked.connect(self.show_info)
 
     self.refresh_button = QPushButton('')
-    self.refresh_button.setToolTip('Refresh crosshairs and weapon scripts')
+    self.refresh_button.setToolTip('Refresh')
     self.refresh_button.setFixedSize(QSize(32, 32))
     self.refresh_button.setIcon(QIcon(QPixmap(resource_path(ASSET_ICON_REFRESH))))
     self.refresh_button.setIconSize(QSize(23, 23))

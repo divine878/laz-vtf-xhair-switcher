@@ -148,8 +148,8 @@ class CrosshairApp(QApplication):
     xhairs = get_xhairs("{}/materials/vgui/replay/thumbnails".format(self.options.cfg_path))
 
     # TF2 can't show these, so they can't be picked either
-    unsupported = get_unsupported_xhairs(xhairs)
-    self.xhairs = [x for x in xhairs if x["name"] not in unsupported]
+    self.hidden_xhairs = get_unsupported_xhairs(xhairs)
+    self.xhairs = [x for x in xhairs if x["name"] not in self.hidden_xhairs]
 
     initialize_local_storage()
     self.parse_cfgs()
@@ -158,8 +158,8 @@ class CrosshairApp(QApplication):
     if failed_previews:
       self.add_log("Couldn't create a preview for {}".format(ITALIC_TAG).format(", ".join(failed_previews)))
 
-    if unsupported:
-      self.add_log("Hidden because TF2 doesn't support VTF version 7.5. Save these as 7.4 or lower to use them: {}".format(ITALIC_TAG).format(", ".join(unsupported)))
+    if self.hidden_xhairs:
+      self.add_log("Hidden because TF2 doesn't support VTF version 7.5. Save these as 7.4 or lower to use them: {}".format(ITALIC_TAG).format(", ".join(self.hidden_xhairs)))
 
     self.controls.selector.combo.clear()
     self.controls.selector.combo.addItems([x["name"] for x in self.xhairs])
@@ -169,6 +169,7 @@ class CrosshairApp(QApplication):
   def refresh(self):
     """ Load everything from the crosshair folder again, like restarting the app would """
     xhair = self.controls.selector.combo.currentText()
+    old_xhairs = [x["name"] for x in self.xhairs]
 
     self.logs.clear_logs()
     self.table.clearSelection()
@@ -177,6 +178,17 @@ class CrosshairApp(QApplication):
     # Keep the same crosshair selected if it's still there
     self.controls.selector.combo.setCurrentIndex(max(self.controls.selector.combo.findText(xhair), 0))
     self.add_log("Refreshed crosshairs and weapon scripts")
+
+    new_xhairs = [x["name"] for x in self.xhairs]
+    added = [x for x in new_xhairs if x not in old_xhairs]
+    # Ones that are now hidden are still in the folder, and already have their own message
+    removed = [x for x in old_xhairs if x not in new_xhairs and x not in self.hidden_xhairs]
+
+    if added:
+      self.add_log("New crosshairs: {}".format(ITALIC_TAG).format(", ".join(added)))
+
+    if removed:
+      self.add_log("Removed crosshairs: {}".format(ITALIC_TAG).format(", ".join(removed)))
 
   def build_gui(self):
     """ Create layout and instantiate all  portions of the UI """
