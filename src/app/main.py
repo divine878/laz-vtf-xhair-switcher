@@ -172,12 +172,12 @@ class CrosshairApp(QApplication):
     old_xhairs = [x["name"] for x in self.xhairs]
 
     self.logs.clear_logs()
+    self.add_log("Refreshed crosshairs and weapon scripts")
     self.table.clearSelection()
     self.initialize()
 
     # Keep the same crosshair selected if it's still there
     self.controls.selector.combo.setCurrentIndex(max(self.controls.selector.combo.findText(xhair), 0))
-    self.add_log("Refreshed crosshairs and weapon scripts")
 
     new_xhairs = [x["name"] for x in self.xhairs]
     added = [x for x in new_xhairs if x not in old_xhairs]
