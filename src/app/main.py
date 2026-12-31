@@ -1,3 +1,4 @@
+import copy
 import sys
 import os
 import pickle
@@ -27,6 +28,7 @@ from app.table import Table
 from app.top_bar import TopBar
 from app.repair_dialog import RepairDialog
 from app.weapon_tweaks_dialog import WeaponTweaksDialog
+from app.crash_dialog import install_crash_handler, on_crash
 from weapon_tweaks import restore_weapon_files
 
 
@@ -155,6 +157,8 @@ class CrosshairApp(QApplication):
     self.parse_cfgs()
     failed_previews = self.controls.generate_previews(self.xhairs)
 
+    self.log_failed("open", self.unreadable_scripts)
+
     if failed_previews:
       self.add_log("Couldn't create a preview for {}".format(ITALIC_TAG).format(", ".join(failed_previews)))
 
@@ -212,14 +216,26 @@ class CrosshairApp(QApplication):
 
 
   def modify_weapon(self, weapon, xhair):
-    """ Change the crosshair associated with a weapon in the relevant parsed config, then write to file """
-    cfg = self.parser.cfgs[weapon]
+    """ Change the crosshair associated with a weapon in the relevant parsed config, then write to file.
+    Returns False if the file couldn't be saved """
+    cfg = copy.deepcopy(self.parser.cfgs[weapon])
     xhair_entry = next((x for x in self.xhairs if x["name"] == xhair), None)
     xhair_path = xhair_entry["path"] if xhair_entry else None
     change_xhair_in_cfg(cfg, xhair, xhair_path)
     lines = self.parser.reconstruct_cfg(cfg)
-    write_cfg(lines, self.options.cfg_path, weapon)
+
+    try:
+      write_cfg(lines, self.options.cfg_path, weapon)
+    except OSError:
+      return False
+
     self.parser.cfgs[weapon] = cfg
+    return True
+
+  def log_failed(self, action, files):
+    """ Tell the user which files couldn't be opened or saved, if there are any """
+    if files:
+      self.add_log("Couldn't {} {}. Check that the files aren't read-only or open in another program".format(action, ITALIC_TAG).format(", ".join(files)))
 
   def handle_path_select(self):
     """ Show config path selection dialog and update options with selected path """
@@ -257,9 +273,15 @@ class CrosshairApp(QApplication):
     self.entries = prepare_entries("{}/scripts".format(cfg_path))
     self.parser.cfgs = {}
     self.parser.invalid_scripts = []
+    self.unreadable_scripts = []
 
     for entry in self.entries:
       label = entry["name"]
+
+      # Not the same as broken, there may be nothing wrong with what's in it
+      if entry["contents"] is None:
+        self.unreadable_scripts.append(label)
+        continue
 
       # A script that's too broken to read counts as invalid, so it can still be repaired
       try:
@@ -290,14 +312,17 @@ class CrosshairApp(QApplication):
 
   def write_options(self):
     """ Pickle and store options to the user directory """
-    initialize_local_storage()
+    try:
+      initialize_local_storage()
 
-    if os.path.exists(DATA_FILE_PATH):
-      with open(DATA_FILE_PATH, "w") as f:
-        f.close()
+      if os.path.exists(DATA_FILE_PATH):
+        with open(DATA_FILE_PATH, "w") as f:
+          f.close()
 
-    with open(DATA_FILE_PATH, "wb") as f:
-      pickle.dump(self.options, f)
+      with open(DATA_FILE_PATH, "wb") as f:
+        pickle.dump(self.options, f)
+    except OSError as e:
+      QMessageBox.warning(None, "VTF Crosshair Changer", "Couldn't save your settings: {}".format(e.strerror))
 
 
   def add_log(self, log):
@@ -311,16 +336,28 @@ class CrosshairApp(QApplication):
     if os.path.isdir(backup_path):
       return
 
-    os.mkdir(backup_path)
+    try:
+      os.mkdir(backup_path)
+    except OSError:
+      self.add_log("Couldn't back up your scripts. Check that the scripts folder exists and isn't read-only")
+      return
 
+    failed = []
     files = [f for f in os.listdir(scripts_path) if os.path.isfile(os.path.join(scripts_path, f))]
 
     for file in files:
       if not re.search(RE_WEAPON, file):
           continue
 
-      shutil.copyfile("{}/{}".format(scripts_path, file), "{}/{}".format(backup_path, file))
+      try:
+        shutil.copyfile("{}/{}".format(scripts_path, file), "{}/{}".format(backup_path, file))
+      except OSError:
+        failed.append(file)
+        continue
+
       self.add_log("Backed up {} to folder {}".format(ITALIC_TAG, ITALIC_TAG).format(file, format_path_by_os(backup_path)))
+
+    self.log_failed("back up", failed)
 
   def get_missing_scripts(self):
     """ Weapons the app knows about that have no script in the crosshair folder """
@@ -334,6 +371,15 @@ class CrosshairApp(QApplication):
     sample_dir = resource_path(ASSET_SAMPLE_SCRIPTS)
     scripts_dir = os.path.join(self.options.cfg_path, "scripts")
     copied = []
+    failed = []
+
+    # The scripts folder itself could be missing too
+    if weapons and not os.path.isdir(scripts_dir):
+      try:
+        os.mkdir(scripts_dir)
+      except OSError:
+        self.add_log("Couldn't create the scripts folder. Check that your crosshair folder still exists and isn't read-only")
+        return copied
 
     for weapon in weapons:
       sample_path = os.path.join(sample_dir, "{}.txt".format(weapon))
@@ -342,8 +388,15 @@ class CrosshairApp(QApplication):
       if not os.path.exists(sample_path) or (os.path.exists(scripts_path) and not overwrite):
         continue
 
-      shutil.copyfile(sample_path, scripts_path)
+      try:
+        shutil.copyfile(sample_path, scripts_path)
+      except OSError:
+        failed.append(weapon)
+        continue
+
       copied.append(weapon)
+
+    self.log_failed("save", failed)
 
     return copied
 
@@ -374,6 +427,8 @@ class CrosshairApp(QApplication):
 
     if not result:
       return
+
+    self.log_failed("save", result["failed_files"])
 
     if result["explosion_files"]:
       values_str = ", ".join("{}={}".format(k, v) for k, v in result["explosion_values"].items())
@@ -437,6 +492,7 @@ class CrosshairApp(QApplication):
   def on_apply(self, action_type, new_xhair):
     """ User has tried to apply a new crosshair to selected weapon(s) """
     changed = []
+    failed = []
     all_weapons = weapon_associations.keys()
 
     def modify(wep):
@@ -444,8 +500,12 @@ class CrosshairApp(QApplication):
         return
 
       nonlocal changed
-      changed += [(wep, get_xhair_from_cfg(self.parser.cfgs[wep]) if wep in self.parser.cfgs else None)]
-      self.modify_weapon(wep, new_xhair)
+      previous = get_xhair_from_cfg(self.parser.cfgs[wep])
+
+      if self.modify_weapon(wep, new_xhair):
+        changed += [(wep, previous)]
+      elif wep not in failed:
+        failed.append(wep)
 
     if action_type in self.options.custom_apply_groups:
       for wep in self.options.custom_apply_groups[action_type]:
@@ -479,6 +539,7 @@ class CrosshairApp(QApplication):
             modify(wep)
 
     log = ""
+    self.log_failed("save", failed)
 
     if len(changed) > 0:
       if len(changed) == len(self.parser.cfgs):
@@ -516,7 +577,13 @@ class CrosshairApp(QApplication):
 
     if item.get("type") == "files":
       scripts_dir = os.path.join(self.options.cfg_path, "scripts")
-      restore_weapon_files(scripts_dir, item["before" if undo else "after"])
+      files = item["before" if undo else "after"]
+      failed = restore_weapon_files(scripts_dir, files)
+      self.log_failed("save", failed)
+
+      if failed and len(failed) == len(files):
+        self.cancel_undo_redo(undo)
+        return
 
       self.add_log("{} `<span style=\"font-style: italic\">{}</span>`".format("Undid" if undo else "Redid", item["log"]))
       self.parse_cfgs()
@@ -526,6 +593,7 @@ class CrosshairApp(QApplication):
     weapons_list = item["weapons_list"]
     new_list = item["previous_list" if undo else "current_list"]
     log = item["log"]
+    failed = []
 
     for i in range(len(weapons_list)):
       weapon = weapons_list[i]
@@ -534,10 +602,24 @@ class CrosshairApp(QApplication):
       if weapon not in self.parser.cfgs:
         continue
 
-      self.modify_weapon(weapon, xhair)
+      if not self.modify_weapon(weapon, xhair):
+        failed.append(weapon)
+
+    self.log_failed("save", failed)
+
+    if failed and len(failed) == len(weapons_list):
+      self.cancel_undo_redo(undo)
+      return
 
     self.add_log("{} `<span style=\"font-style: italic\">{}</span>`".format("Undid" if undo else "Redid", log))
     self.populate_table()
+
+  def cancel_undo_redo(self, undo):
+    """ Nothing could be saved, so put the item back to let the user try again """
+    if undo:
+      self.options.history.redo()
+    else:
+      self.options.history.undo()
 
   def on_path_change(self):
     old_path = self.options.cfg_path
@@ -552,4 +634,9 @@ class CrosshairApp(QApplication):
 
 
 def show_app():
-  CrosshairApp()
+  install_crash_handler()
+
+  try:
+    CrosshairApp()
+  except Exception:
+    on_crash(*sys.exc_info())

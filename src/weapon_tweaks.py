@@ -28,6 +28,14 @@ def _read_lines(path):
     return f.readlines()
 
 
+def _try_read_lines(path):
+  """ Same as _read_lines, but returns None for a file that can't be opened """
+  try:
+    return _read_lines(path)
+  except OSError:
+    return None
+
+
 def _write_lines(path, lines):
   with open(path, "w", encoding="utf-8", errors="surrogateescape", newline='') as f:
     f.writelines(lines)
@@ -68,6 +76,11 @@ def get_explosion_defaults(sample_dir, reference_weapon="tf_weapon_rocketlaunche
   return defaults
 
 
+def _add_failed(failed, filename):
+  if failed is not None and filename not in failed:
+    failed.append(filename)
+
+
 def get_current_explosion_values(scripts_dir, reference_weapon="tf_weapon_rocketlauncher"):
   """ Read the current live values from the user's scripts folder, for prefilling the dialog """
   path = os.path.join(scripts_dir, "{}.txt".format(reference_weapon))
@@ -75,7 +88,7 @@ def get_current_explosion_values(scripts_dir, reference_weapon="tf_weapon_rocket
   if not os.path.exists(path):
     return {}
 
-  lines = _read_lines(path)
+  lines = _try_read_lines(path) or []
   values = {}
 
   for key in EXPLOSION_KEYS:
@@ -86,7 +99,7 @@ def get_current_explosion_values(scripts_dir, reference_weapon="tf_weapon_rocket
   return values
 
 
-def apply_explosion_effects(scripts_dir, values):
+def apply_explosion_effects(scripts_dir, values, failed=None):
   """
   values: dict of {key: new_value}. Keys with an empty/None value are skipped
   (left unchanged) rather than being blanked out.
@@ -95,7 +108,8 @@ def apply_explosion_effects(scripts_dir, values):
   lines in each of the 6 target files - everything else in each file (formatting,
   comments, other keys, line endings) is left byte-for-byte untouched.
 
-  Returns the list of weapon files that were actually modified.
+  Returns the list of weapon files that were actually modified. Files that couldn't be
+  opened or saved are added to the failed list, if there is one.
   """
   keys_to_apply = {k: v for k, v in values.items() if v}
 
@@ -110,7 +124,12 @@ def apply_explosion_effects(scripts_dir, values):
     if not os.path.exists(path):
       continue
 
-    lines = _read_lines(path)
+    lines = _try_read_lines(path)
+
+    if lines is None:
+      _add_failed(failed, "{}.txt".format(weapon))
+      continue
+
     file_changed = False
 
     for i, line in enumerate(lines):
@@ -131,7 +150,12 @@ def apply_explosion_effects(scripts_dir, values):
       lines[i] = new_line
 
     if file_changed:
-      _write_lines(path, lines)
+      try:
+        _write_lines(path, lines)
+      except OSError:
+        _add_failed(failed, "{}.txt".format(weapon))
+        continue
+
       changed_files.append(weapon)
 
   return changed_files
@@ -289,7 +313,7 @@ def get_muzzleflash_state(scripts_dir, keys=None, sample_dir=None):
     if not os.path.isfile(path):
       continue
 
-    lines = _read_lines(path)
+    lines = _try_read_lines(path) or []
 
     for key in keys:
       matches = [m for m in (_match_effect(line, key) for line in lines) if m]
@@ -309,7 +333,7 @@ def get_muzzleflash_state(scripts_dir, keys=None, sample_dir=None):
   return on_count >= off_count
 
 
-def set_muzzleflash_enabled(scripts_dir, enabled, keys=None, sample_dir=None):
+def set_muzzleflash_enabled(scripts_dir, enabled, keys=None, sample_dir=None, failed=None):
   """
   Comment (off) or uncomment (on) the given keys' lines across every tf_weapon_*.txt file
   in scripts_dir. keys defaults to both BrassModel and MuzzleFlashParticleEffect; pass
@@ -319,7 +343,8 @@ def set_muzzleflash_enabled(scripts_dir, enabled, keys=None, sample_dir=None):
   same weapon's script in sample_dir.
   Missing quotes are added. Comments after the value and everything else in the file are kept.
 
-  Returns the list of filenames that were actually modified.
+  Returns the list of filenames that were actually modified. Files that couldn't be opened
+  or saved are added to the failed list, if there is one.
   """
   keys = MUZZLEFLASH_KEYS if keys is None else keys
   changed_files = []
@@ -336,7 +361,12 @@ def set_muzzleflash_enabled(scripts_dir, enabled, keys=None, sample_dir=None):
     if not os.path.isfile(path):
       continue
 
-    lines = _read_lines(path)
+    lines = _try_read_lines(path)
+
+    if lines is None:
+      _add_failed(failed, filename)
+      continue
+
     file_changed = False
 
     for i, line in enumerate(lines):
@@ -372,7 +402,12 @@ def set_muzzleflash_enabled(scripts_dir, enabled, keys=None, sample_dir=None):
           file_changed = True
 
     if file_changed:
-      _write_lines(path, lines)
+      try:
+        _write_lines(path, lines)
+      except OSError:
+        _add_failed(failed, filename)
+        continue
+
       changed_files.append(filename)
 
   return changed_files
@@ -389,17 +424,27 @@ def snapshot_weapon_files(scripts_dir):
     path = os.path.join(scripts_dir, filename)
 
     if RE_WEAPON_FILE.match(filename) and os.path.isfile(path):
-      with open(path, "rb") as f:
-        snapshot[filename] = f.read()
+      try:
+        with open(path, "rb") as f:
+          snapshot[filename] = f.read()
+      except OSError:
+        continue
 
   return snapshot
 
 
 def restore_weapon_files(scripts_dir, files):
-  """ Write back a {filename: bytes} mapping exactly as it was captured """
+  """ Write back a {filename: bytes} mapping exactly as it was captured. Returns the ones that couldn't be saved """
+  failed = []
+
   for filename, data in files.items():
     if not RE_WEAPON_FILE.match(filename):
       continue
 
-    with open(os.path.join(scripts_dir, filename), "wb") as f:
-      f.write(data)
+    try:
+      with open(os.path.join(scripts_dir, filename), "wb") as f:
+        f.write(data)
+    except OSError:
+      failed.append(filename)
+
+  return failed

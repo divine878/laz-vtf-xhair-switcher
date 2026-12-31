@@ -42,14 +42,17 @@ def read_cfgs(dirname):
     filepath = "{}/{}".format(dirname, filename)
 
     # surrogateescape keeps any bytes that aren't valid UTF-8 intact, so they can be written back unchanged
-    with open(filepath, "r", encoding="utf-8", errors="surrogateescape") as f:
-      lines = f.readlines()
+    try:
+      with open(filepath, "r", encoding="utf-8", errors="surrogateescape") as f:
+        lines = f.readlines()
+    except OSError:
+      lines = None
 
-      res += [{
-        "path": filepath,
-        "name": wep.group(1),
-        "contents": lines
-      }]
+    res += [{
+      "path": filepath,
+      "name": wep.group(1),
+      "contents": lines
+    }]
 
   return res
 
