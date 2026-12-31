@@ -53,7 +53,7 @@ class RepairDialog(QDialog):
     self.setLayout(self.main_layout)
 
   def build_section(self, title, description, empty_text, weapons, chkboxes):
-    """ Build a titled list of weapons with a button that ticks all of them """
+    """ Build a titled list of weapons with buttons that tick or untick all of them """
     group_box = QGroupBox(title)
     layout = QVBoxLayout()
 
@@ -81,14 +81,28 @@ class RepairDialog(QDialog):
 
     select_button = QPushButton("Select All")
     select_button.setAutoDefault(False)
-    select_button.clicked.connect(lambda: self.select_all(chkboxes))
+    select_button.clicked.connect(lambda: self.set_all(chkboxes, True))
+
+    deselect_button = QPushButton("Deselect All")
+    deselect_button.setAutoDefault(False)
+    deselect_button.setEnabled(False)
+    deselect_button.clicked.connect(lambda: self.set_all(chkboxes, False))
+
+    # Only usable while something in this section is ticked
+    for chkbox in chkboxes:
+      chkbox.toggled.connect(lambda: deselect_button.setEnabled(any(x.isChecked() for x in chkboxes)))
+
+    button_layout = QHBoxLayout()
+    button_layout.addStretch()
+    button_layout.addWidget(select_button)
+    button_layout.addWidget(deselect_button)
 
     description_label = QLabel(description)
     description_label.setWordWrap(True)
 
     layout.addWidget(description_label)
     layout.addWidget(scroll_area)
-    layout.addWidget(select_button, 0, Qt.AlignmentFlag.AlignRight)
+    layout.addLayout(button_layout)
     group_box.setLayout(layout)
 
     return group_box
@@ -99,9 +113,9 @@ class RepairDialog(QDialog):
 
     return "{}: {}".format(data["class"], data["display"]) if data else weapon
 
-  def select_all(self, chkboxes):
+  def set_all(self, chkboxes, checked):
     for chkbox in chkboxes:
-      chkbox.setChecked(True)
+      chkbox.setChecked(checked)
 
   def get_checked(self, chkboxes):
     return [x.property("weapon") for x in chkboxes if x.isChecked()]
