@@ -64,6 +64,15 @@ def get_xhairs(path):
 
   return [{ "path": os.path.join(path, x), "name": x[:-4] } for x in list(filter(lambda x: x.endswith(".vtf"), files))]
 
+def get_xhairs_without_vmt(path, xhairs):
+  """ Names of the crosshairs that are missing their .vmt file, which TF2 needs to show them """
+  if not xhairs:
+    return []
+
+  files = [f.lower() for f in os.listdir(path)]
+
+  return [x["name"] for x in xhairs if "{}.vmt".format(x["name"].lower()) not in files]
+
 
 def get_xhair_from_cfg(cfg):
   return cfg["WeaponData"]["TextureData"]["\"crosshair\""]["file"].split('/')[-1]

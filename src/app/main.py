@@ -21,7 +21,7 @@ from utils import get_association
 from utils import change_xhair_in_cfg, prepare_entries, gen_hash, \
   get_xhair_from_cfg, get_xhairs, write_cfg, is_cfg_changed, format_path_by_os, \
   resource_path, initialize_local_storage, get_unsupported_xhairs, \
-  get_crosshair_values, set_crosshair_values
+  get_crosshair_values, set_crosshair_values, get_xhairs_without_vmt
 from parser import CfgParser
 
 from app.controls import Controls
@@ -167,7 +167,8 @@ class CrosshairApp(QApplication):
     self.table.populate(self.parser.cfgs, self.options.weapon_display_type)
 
   def initialize(self):
-    xhairs = get_xhairs("{}/materials/vgui/replay/thumbnails".format(self.options.cfg_path))
+    xhairs_path = "{}/materials/vgui/replay/thumbnails".format(self.options.cfg_path)
+    xhairs = get_xhairs(xhairs_path)
 
     # TF2 can't show these, so they can't be picked either
     self.hidden_xhairs = get_unsupported_xhairs(xhairs)
@@ -187,6 +188,11 @@ class CrosshairApp(QApplication):
 
       if names:
         self.add_log("{}: {}".format(log, ITALIC_TAG).format(", ".join(names)))
+
+    without_vmt = get_xhairs_without_vmt(xhairs_path, self.xhairs)
+
+    if without_vmt:
+      self.add_log("These crosshairs won't work in TF2 because their .vmt file is missing: {}".format(ITALIC_TAG).format(", ".join(without_vmt)))
 
     missing = self.get_missing_xhairs()
 
