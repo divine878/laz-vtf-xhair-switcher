@@ -11,10 +11,10 @@ from PyQt6.QtCore import *
 from src.constants.constants import PREVIEW_HASH_PATH
 
 from vtf2img import Parser
-from utils import get_app
+from utils import get_app, resource_path
 from app.selector import Selector
 from app.options import Options
-from constants.constants import XHAIR_PREVIEW_BG, DATA_DIR, BLUE_TAG
+from constants.constants import XHAIR_PREVIEW_BG, DATA_DIR, BLUE_TAG, ASSET_DEFAULT_CROSSHAIRS
 from constants.associations import weapon_associations, reverse_associations
 
 class Controls(QGridLayout):
@@ -121,6 +121,11 @@ class Controls(QGridLayout):
     else:
       # Don't leave the last crosshair's preview up
       self.crosshair_image.setPixmap(QPixmap())
+
+  def show_default_preview(self, x, y, width, height):
+    """ Show one of TF2's own crosshairs, given its position in the default crosshairs picture """
+    self.crosshair_image.setPixmap(QPixmap(resource_path(ASSET_DEFAULT_CROSSHAIRS)).copy(x, y, width, height))
+    self.crosshair_image.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter)
 
   def update_info(self, weapons):
     """ Change the info textbox to reflect passed in weapons list data """\

@@ -14,7 +14,8 @@ from constants.regex import RE_WEAPON
 from constants.ui import PATHSELECT_INVALID_DIALOG_TEXT, PATHSELECT_INVALID_DIALOG_INFO_TEXT, \
   PATHSELECT_INVALID_DIALOG_TITLE
 from constants.constants import DATA_FILE_PATH, ASSET_ICON_APP, ASSET_SAMPLE_SCRIPTS, APPLY_SELECTION,\
-  APPLY_CLASS, APPLY_SLOT, APPLY_ALL, BULK_APPLY_OPTIONS, ITALIC_TAG, BOLD_TAG, UNSUPPORTED_XHAIR_LOGS
+  APPLY_CLASS, APPLY_SLOT, APPLY_ALL, BULK_APPLY_OPTIONS, ITALIC_TAG, BOLD_TAG, UNSUPPORTED_XHAIR_LOGS, \
+  DEFAULT_CROSSHAIRS_FILE
 from utils import get_association
 
 from utils import change_xhair_in_cfg, prepare_entries, gen_hash, \
@@ -604,8 +605,32 @@ class CrosshairApp(QApplication):
     """ User has selected a weapon in the table """
     self.selected_items = list(zip(selected_items[::2], selected_items[1::2]))
 
-    self.controls.update_xhair_preview(selected_items[1::2])
+    default = self.get_default_position(selected_items[::2])
+
+    if default:
+      self.controls.show_default_preview(*default)
+    else:
+      self.controls.update_xhair_preview(selected_items[1::2])
+
     self.controls.update_info(selected_items[::2])
+
+
+  def get_default_position(self, weapons):
+    """ Where the weapons' TF2 crosshair is in the default crosshairs picture (x, y, width, height),
+    or None if they don't all use the same one """
+    codes = [(get_association(x) or {}).get("code") for x in weapons]
+    values = [get_crosshair_values(self.parser.cfgs[x]) for x in codes if x in self.parser.cfgs]
+
+    if not values or values.count(values[0]) != len(values):
+      return None
+
+    if values[0]["file"].replace("\\", "/").lower() != DEFAULT_CROSSHAIRS_FILE:
+      return None
+
+    try:
+      return tuple(int(values[0][key]) for key in ("x", "y", "width", "height"))
+    except (KeyError, ValueError):
+      return None
 
 
   def on_xhair_selected(self, xhair):

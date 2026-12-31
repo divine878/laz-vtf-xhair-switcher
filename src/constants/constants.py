@@ -34,6 +34,10 @@ ASSET_ICON_APP = "assets/app.png"
 ASSET_ICON_UNDO = "assets/undo.png"
 ASSET_ICON_REDO = "assets/redo.png"
 ASSET_ICON_REFRESH = "assets/refresh.png"
+
+# TF2's own crosshairs are all in one picture, each script has the position of the one it uses
+ASSET_DEFAULT_CROSSHAIRS = "assets/default_crosshairs.png"
+DEFAULT_CROSSHAIRS_FILE = "sprites/crosshairs"
 ASSET_ICON_INFO = "assets/info.png"
 ASSET_SAMPLE_SCRIPTS = "assets/sample-scripts"
 
