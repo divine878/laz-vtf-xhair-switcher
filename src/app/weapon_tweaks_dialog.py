@@ -108,6 +108,10 @@ class WeaponTweaksDialog(QDialog):
 
     self.setLayout(main_layout)
 
+    # Start without a text box active, and let clicking an empty spot leave the one that is
+    self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
+    self.setFocus()
+
   def update_toggle_texts(self):
     self.muzzle_button.setText("Muzzle Flash: {}".format("ON" if self.muzzle_button.isChecked() else "OFF"))
     self.brass_button.setText("Shell Ejection: {}".format("ON" if self.brass_button.isChecked() else "OFF"))
