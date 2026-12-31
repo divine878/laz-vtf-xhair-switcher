@@ -6,7 +6,7 @@ import sys
 
 from PyQt6.QtWidgets import QApplication
 
-from constants.constants import FOLDER_PATH, DATA_DIR, MAX_VTF_VERSION
+from constants.constants import FOLDER_PATH, DATA_DIR, MAX_VTF_VERSION, DXT_FORMATS, DXT1_ONE_BIT_ALPHA_FORMAT
 from constants.regex import RE_WEAPON
 from constants.associations import weapon_associations, reverse_associations
 
@@ -76,21 +76,34 @@ def get_vtf_dimensions(path):
   except Exception:
     return None
 
-def get_vtf_version(path):
-  """ Return (major, minor) of a VTF file by reading just its first few bytes, or None if it can't be read """
+def get_unsupported_reason(path):
+  """ Why TF2 can't load a VTF file (a key of UNSUPPORTED_XHAIR_LOGS), or None if it can or the file can't be read """
   try:
     with open(path, "rb") as f:
-      signature, major, minor = struct.unpack("<4sII", f.read(12))
+      signature, major, minor, width, height, image_format = struct.unpack("<4sII4xHH32xI", f.read(56))
   except (OSError, struct.error):
     return None
 
-  return (major, minor) if signature == b"VTF\0" else None
+  if signature != b"VTF\0":
+    return None
+
+  if (major, minor) > MAX_VTF_VERSION:
+    return "version"
+
+  if image_format == DXT1_ONE_BIT_ALPHA_FORMAT:
+    return "format"
+
+  # These are stored in blocks of 4x4 pixels
+  if image_format in DXT_FORMATS and (width % 4 or height % 4):
+    return "size"
+
+  return None
 
 def get_unsupported_xhairs(xhairs):
-  """ Names of the crosshairs saved in a VTF version that's too new for TF2 """
-  versions = [(x["name"], get_vtf_version(x["path"])) for x in xhairs]
+  """ The crosshairs that TF2 can't load, as { name: reason } """
+  reasons = {x["name"]: get_unsupported_reason(x["path"]) for x in xhairs}
 
-  return [name for name, version in versions if version and version > MAX_VTF_VERSION]
+  return {name: reason for name, reason in reasons.items() if reason}
 
 def change_xhair_in_cfg(cfg, xhair, xhair_path=None):
   crosshair = cfg["WeaponData"]["TextureData"]["\"crosshair\""]

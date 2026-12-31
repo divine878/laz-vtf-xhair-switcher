@@ -16,6 +16,17 @@ XHAIR_PREVIEW_BG = '#aaa'
 # Newest VTF version that TF2 can load
 MAX_VTF_VERSION = (7, 4)
 
+# Image format IDs used in VTF files
+DXT_FORMATS = (13, 14, 15)
+DXT1_ONE_BIT_ALPHA_FORMAT = 20
+
+# Shown before the names of the crosshairs that TF2 can't load, for each reason
+UNSUPPORTED_XHAIR_LOGS = {
+  "version": "Hidden because TF2 doesn't support VTF versions above 7.4. Save these as 7.4 or lower to use them",
+  "format": "Hidden because TF2 can't load the DXT1 One Bit Alpha format. Save these as DXT5 to use them",
+  "size": "Hidden because TF2 can't load DXT crosshairs if the width or height isn't a multiple of 4. Resize these or save them as RGBA8888 to use them",
+}
+
 ASSET_ICON_APP = "assets/app.png"
 ASSET_ICON_UNDO = "assets/undo.png"
 ASSET_ICON_REDO = "assets/redo.png"
